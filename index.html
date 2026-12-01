@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pambansang Alagad ng Sining — Reviewer</title>
+<meta name="description" content="Reviewer for the Order of National Artists of the Philippines and the Theories Based on the Functions of Art — cards, memory hooks, 35 flashcards, and a 30-item quiz.">
+<meta name="theme-color" content="#08080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='16' fill='%23e9b94f'/%3E%3Cg stroke='%23e2685c' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M50 24V8M50 76v16M24 50H8M76 50h16M32 32 20 20M68 32l12-12M32 68 20 80M68 68l12 12'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#08080c; --ink-2:#0e0e15; --ink-3:#14141d; --ink-4:#1b1b26;
+  --cream:#f2ede3; --cream-dim:#b9b3a6; --muted:#8a8578;
+  --gold:#e9b94f; --gold-2:#f7dc9c; --coral:#e2685c; --sea:#4fb3a5; --violet:#8f7cf0;
+  --line:rgba(242,237,227,.10); --line-2:rgba(242,237,227,.055);
+  --card:rgba(255,255,255,.028); --card-hi:rgba(255,255,255,.055);
+  --shadow:0 24px 60px -24px rgba(0,0,0,.85);
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-s:12px; --r-m:18px; --r-l:26px;
+  --maxw:1180px;
+}
+html[data-theme="light"]{
+  --ink:#f6f2e9; --ink-2:#fbf8f1; --ink-3:#ffffff; --ink-4:#efe9dc;
+  --cream:#171510; --cream-dim:#4a463c; --muted:#6f6a5d;
+  --gold:#a87a12; --gold-2:#c79a33; --coral:#c1493d; --sea:#1f7d72; --violet:#6150c9;
+  --line:rgba(23,21,16,.13); --line-2:rgba(23,21,16,.07);
+  --card:rgba(255,255,255,.72); --card-hi:rgba(255,255,255,.95);
+  --shadow:0 24px 50px -28px rgba(50,40,20,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ink); color:var(--cream);
+  font-family:var(--sans); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+}
+::selection{background:var(--gold);color:#0a0a0f}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.12}
+p{margin:0 0 1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ============ ATMOSPHERE ============ */
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle at 40% 40%,#e9b94f,transparent 66%)}
+.orb.b{width:46vw;height:46vw;right:-12vw;top:14vh;background:radial-gradient(circle at 60% 40%,#e2685c,transparent 66%);animation-duration:34s;animation-delay:-6s}
+.orb.c{width:44vw;height:44vw;left:22vw;bottom:-22vw;background:radial-gradient(circle at 50% 50%,#4fb3a5,transparent 66%);animation-duration:40s;animation-delay:-14s}
+html[data-theme="light"] .orb{opacity:.30}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vw,5vh,0) scale(1.16)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+.weave{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,currentColor 0 1px,transparent 1px 15px);
+  color:var(--cream)}
+
+/* ============ SHELL ============ */
+.shell{position:relative;z-index:2;display:grid;grid-template-columns:282px minmax(0,1fr);min-height:100vh}
+@media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr)}}
+
+/* SIDEBAR */
+.side{position:sticky;top:0;height:100vh;padding:26px 20px;display:flex;flex-direction:column;gap:18px;
+  border-right:1px solid var(--line-2);backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 60%)}
+html[data-theme="light"] .side{background:linear-gradient(180deg,rgba(255,255,255,.6),transparent 60%)}
+@media(max-width:980px){
+  .side{position:fixed;inset:0 auto 0 0;width:290px;z-index:60;transform:translateX(-102%);transition:transform .42s cubic-bezier(.6,.05,.28,1);
+    background:var(--ink-2);border-right:1px solid var(--line);overflow-y:auto}
+  .side.open{transform:none;box-shadow:0 0 80px rgba(0,0,0,.7)}
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 6px 2px}
+.sunmark{width:38px;height:38px;flex:none;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand-t{font-family:var(--serif);font-size:1.02rem;line-height:1.15;letter-spacing:.01em}
+.brand-t small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.navlabel{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);padding:14px 10px 6px}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;scrollbar-width:thin;padding-bottom:8px}
+.nav a{position:relative;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;font-size:.875rem;color:var(--cream-dim);
+  transition:background .25s,color .25s,transform .25s}
+.nav a .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.4;flex:none;transition:.25s}
+.nav a:hover{background:var(--card);color:var(--cream);transform:translateX(2px)}
+.nav a.active{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 18%,transparent),transparent);color:var(--gold-2)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(4,4,8,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.show{opacity:1;pointer-events:auto}
+.nav a.active .dot{opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent);background:var(--gold)}
+.side-foot{border-top:1px solid var(--line-2);padding-top:16px;display:flex;align-items:center;gap:14px}
+.ring{width:52px;height:52px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--gold);transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+.side-foot b{display:block;font-size:.82rem;font-weight:600}
+.side-foot span{font-size:.68rem;color:var(--muted)}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3.4vw,44px);
+  backdrop-filter:blur(18px) saturate(1.2);background:color-mix(in srgb,var(--ink) 72%,transparent);border-bottom:1px solid var(--line-2)}
+.searchwrap{position:relative;flex:1;max-width:460px}
+.searchwrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.45}
+.searchwrap input{width:100%;padding:10px 14px 10px 40px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--cream);font-size:.85rem;outline:none;transition:.3s}
+.searchwrap input:focus{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--card-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 12%,transparent)}
+@media(max-width:760px){.searchwrap kbd{display:none}}
+.searchwrap kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:.64rem;color:var(--muted);
+  border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+.tb-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);
+  transition:.25s}
+.iconbtn:hover{background:var(--card-hi);transform:translateY(-1px);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:.8rem;font-weight:600;
+  border:1px solid var(--line);background:var(--card);transition:.25s;white-space:nowrap}
+.pill:hover{transform:translateY(-1px);background:var(--card-hi)}
+.pill.gold{background:linear-gradient(135deg,var(--gold),#d9a13a);color:#141008;border-color:transparent;box-shadow:0 10px 26px -12px color-mix(in srgb,var(--gold) 70%,transparent)}
+.pill.gold:hover{filter:brightness(1.06)}
+.burger{display:none}
+@media(max-width:700px){#openFlash,#openQuiz{display:none}}
+@media(max-width:980px){.burger{display:grid}.pill span.lbl{display:none}}
+
+/* ============ MAIN ============ */
+main{min-width:0;padding-bottom:120px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,3.4vw,44px)}
+
+/* HERO */
+.hero{position:relative;padding:clamp(46px,7vw,96px) 0 clamp(34px,5vw,64px);overflow:hidden}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);padding:7px 15px;border-radius:999px;background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,5.1rem);margin:24px 0 0;letter-spacing:-.035em}
+.hero h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold-2),var(--coral) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{max-width:60ch;color:var(--cream-dim);font-size:clamp(.98rem,1.4vw,1.1rem);margin-top:20px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font-size:.72rem;letter-spacing:.04em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--cream-dim);background:var(--card)}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:14px;margin-top:clamp(34px,5vw,58px)}
+.stat{padding:20px;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--card);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent),transparent 70%);opacity:.5}
+.stat b{font-family:var(--serif);font-size:2.1rem;display:block;line-height:1;letter-spacing:-.03em}
+.stat span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-top:9px}
+
+/* SECTION HEADERS */
+.sec{padding:clamp(34px,5vw,68px) 0 6px;scroll-margin-top:88px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}
+.sec-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--gold);padding-bottom:8px}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.5rem);letter-spacing:-.03em}
+.sec-head p{margin:8px 0 0;color:var(--muted);font-size:.88rem;max-width:62ch}
+.sec-head .spacer{flex:1}
+
+/* CARDS */
+.grid{display:grid;gap:16px;align-items:start}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(258px,100%),1fr))}
+.gwide{grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))}
+
+.card{position:relative;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--card);
+  padding:24px;transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .4s,background .4s,box-shadow .4s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 60%,transparent),transparent 42%,color-mix(in srgb,var(--coral) 40%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s;pointer-events:none}
+.card:hover{transform:translateY(-4px);background:var(--card-hi);box-shadow:var(--shadow)}
+.card:hover::before{opacity:.85}
+
+.artist{padding:0}
+.artist > .top{padding:22px 24px 0;display:flex;gap:14px;align-items:flex-start}
+.avatar{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 26%,transparent),color-mix(in srgb,var(--coral) 20%,transparent));
+  border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);color:var(--gold-2)}
+.artist h3{font-size:1.12rem;line-height:1.2}
+.artist .role{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.yearchip{margin-left:auto;font-family:var(--mono);font-size:.68rem;padding:4px 9px;border-radius:8px;border:1px solid var(--line);
+  color:var(--cream-dim);background:color-mix(in srgb,var(--cream) 4%,transparent);white-space:nowrap}
+.artist .body{padding:14px 24px 22px}
+.artist p{font-size:.87rem;color:var(--cream-dim);margin:0 0 10px}
+.works{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.work{font-size:.7rem;padding:4px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--cream-dim)}
+.work.key{border-style:solid;border-color:color-mix(in srgb,var(--coral) 40%,transparent);color:var(--gold-2);
+  background:color-mix(in srgb,var(--coral) 9%,transparent)}
+.hook{margin-top:14px;padding:10px 12px;border-left:2px solid var(--sea);border-radius:0 8px 8px 0;
+  background:color-mix(in srgb,var(--sea) 8%,transparent);font-size:.76rem;color:var(--cream-dim)}
+.hook b{color:var(--sea);font-weight:600}
+
+/* fact rows */
+.facts{display:grid;gap:10px;margin-top:6px}
+.fact{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--cream-dim)}
+.fact .b{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:8px;flex:none;opacity:.8}
+.fact b{color:var(--cream);font-weight:600}
+
+/* mnemonic table */
+.mnemo{border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line-2);background:var(--card)}
+.mrow{display:grid;grid-template-columns:1fr 190px 56px;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--line-2);font-size:.85rem}
+.mrow:first-child{border-top:0;background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.mrow .m{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em}
+.mrow em{font-style:normal;color:var(--gold-2);font-weight:600;text-align:right}
+.mrow small{color:var(--muted);font-size:.72rem;text-align:right;font-family:var(--mono)}
+@media(max-width:560px){.mrow{grid-template-columns:1fr auto;gap:2px 10px;padding:11px 14px}.mrow small{grid-column:1/-1;margin-top:-4px}}
+
+/* roster */
+.roster-card{padding:0;overflow:hidden}
+.roster-head{display:flex;align-items:center;gap:12px;width:100%;padding:17px 20px;text-align:left;transition:.3s}
+.roster-head:hover{background:var(--card-hi)}
+.roster-head .bar{width:4px;height:20px;border-radius:2px;background:var(--gold)}
+.roster-head h3{font-size:1.02rem}
+.roster-head .count{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--muted);padding:3px 9px;border:1px solid var(--line);border-radius:999px}
+.roster-head .chev{transition:transform .35s;opacity:.5}
+.roster-card.open .chev{transform:rotate(90deg)}
+.roster-list{list-style:none;margin:0;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .4s}
+.roster-card.open .roster-list{max-height:1400px;padding-bottom:16px}
+.roster-list li{padding:9px 0;border-top:1px solid var(--line-2);font-size:.86rem;display:flex;gap:10px;align-items:center;color:var(--cream-dim)}
+.roster-list li i{font-style:normal;font-family:var(--mono);font-size:.66rem;color:var(--muted);min-width:20px}
+
+/* theory cards */
+.theory{padding:26px}
+.theory .tag{display:inline-flex;gap:8px;align-items:center;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.theory h3{font-size:1.34rem}
+.theory .lede{color:var(--cream-dim);font-size:.88rem;margin:12px 0 18px}
+.tpoints{display:grid;gap:12px}
+.tpoint{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--cream) 4%,transparent);border:1px solid var(--line-2)}
+.tpoint b{display:block;font-size:.82rem;margin-bottom:3px}
+.tpoint span{font-size:.79rem;color:var(--cream-dim)}
+
+/* quote / callout */
+.callout{margin-top:18px;padding:20px 22px;border-radius:var(--r-m);border:1px solid var(--line);position:relative;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,transparent),transparent 60%)}
+.callout p{margin:0;font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--cream)}
+.callout small{display:block;margin-top:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ OVERLAYS ============ */
+.panel{position:fixed;inset:0;z-index:120;display:none;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(22px)}
+.panel.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel-inner{max-width:960px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:20px clamp(14px,3vw,32px)}
+.panel-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel-top h2{font-size:1.15rem;letter-spacing:.01em}
+.panel-top .sub{font-size:.72rem;color:var(--muted);font-family:var(--mono)}
+.panel-top .x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+.panel-body{flex:1;overflow-y:auto;padding:26px 0;display:flex;flex-direction:column;gap:18px}
+
+/* flashcards */
+.fc-stage{display:flex;flex-direction:column;align-items:center;gap:22px;flex:1;justify-content:center}
+.fc{width:min(660px,100%);aspect-ratio:16/9;max-height:56vh;perspective:1600px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.55,.05,.24,1)}
+.fc.flipped .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-l);border:1px solid var(--line);
+  padding:clamp(20px,4vw,38px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--cream) 7%,var(--ink-3)),var(--ink-2));box-shadow:var(--shadow)}
+.fc-face::after{content:"";position:absolute;inset:auto -20% -55% auto;width:60%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%)}
+.fc-face > *{position:relative;z-index:1}
+.fc-face::after{pointer-events:none}
+.fc-face.back{transform:rotateY(180deg);background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 12%,var(--ink-3)),var(--ink-2))}
+.fc-cat{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.fc-q{font-family:var(--serif);font-size:clamp(1.2rem,2.9vw,1.95rem);line-height:1.22;letter-spacing:-.02em}
+.fc-a{font-size:clamp(.85rem,1.6vw,1rem);color:var(--cream-dim);line-height:1.65}
+.fc-a b{color:var(--cream)}
+.fc-hint{position:absolute;bottom:16px;left:clamp(20px,4vw,38px);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fc-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.fc-count{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.roundbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card);transition:.25s}
+.roundbtn:hover{background:var(--card-hi);transform:scale(1.06)}
+
+/* quiz */
+.qbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .45s ease}
+.qcard{border-radius:var(--r-l);border:1px solid var(--line);background:var(--card);padding:clamp(20px,3.4vw,34px)}
+.qnum{font-family:var(--mono);font-size:.7rem;color:var(--gold);letter-spacing:.16em;margin-bottom:12px}
+.qtext{font-family:var(--serif);font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.3;margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:13px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--cream) 3%,transparent);font-size:.9rem;transition:.22s}
+.opt:hover:not(:disabled){border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:var(--card-hi);transform:translateX(3px)}
+.opt .k{font-family:var(--mono);font-size:.7rem;width:21px;height:21px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--muted)}
+.opt.correct{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 15%,transparent)}
+.opt.correct .k{border-color:var(--sea);color:var(--sea)}
+.opt.wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.opt.wrong .k{border-color:var(--coral);color:var(--coral)}
+.expl{margin-top:16px;padding:14px 16px;border-radius:12px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);
+  font-size:.82rem;color:var(--cream-dim);display:none}
+.expl.show{display:block;animation:fade .35s}
+.qfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.score-hero{text-align:center;padding:30px 0}
+.score-hero .big{font-family:var(--serif);font-size:clamp(3rem,10vw,5.5rem);line-height:1;background:linear-gradient(120deg,var(--gold-2),var(--coral));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.score-hero p{color:var(--cream-dim);margin-top:14px}
+
+/* search results */
+.panel .searchwrap{flex:0 0 auto;max-width:none}
+.res{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:12px;border:1px solid var(--line-2);text-align:left;transition:.2s;width:100%}
+.ritem:hover{background:var(--card-hi);border-color:var(--line)}
+.ritem .cat{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);min-width:86px}
+.ritem .t{font-size:.88rem}
+.ritem .t small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52ch}
+.empty{color:var(--muted);font-size:.85rem;padding:20px 0}
+
+/* footer */
+.foot{border-top:1px solid var(--line-2);margin-top:70px;padding:36px 0 60px;color:var(--muted);font-size:.78rem}
+.foot a{color:var(--gold)}
+.foot .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);z-index:200;padding:11px 20px;border-radius:999px;
+  background:var(--cream);color:var(--ink);font-size:.8rem;font-weight:600;opacity:0;transition:.4s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* mobile tabs */
+.tabbar{display:none}
+@media(max-width:980px){
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:70;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    gap:8px;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--ink) 82%,transparent);border-top:1px solid var(--line)}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.6rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--cream-dim);padding:7px 4px;border-radius:12px}
+  .tabbar button.is-active{color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 26%,transparent)}
+  main{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ============ READABILITY LAYER (v2) ============
+   Clean sans typography, bigger text, stronger contrast. */
+:root{
+  --sans:"Inter","Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --serif:var(--sans);
+  --cream:#f6f2ea;
+  --cream-dim:#cfc9bd;
+  --muted:#a09a8c;
+  --card:rgba(255,255,255,.045);
+  --card-hi:rgba(255,255,255,.075);
+  --base:17px;
+}
+html[data-theme="light"]{
+  --cream:#15130f; --cream-dim:#3d3a31; --muted:#605b4e;
+  --card:rgba(255,255,255,.86); --card-hi:#ffffff;
+  --line:rgba(23,21,16,.14); --line-2:rgba(23,21,16,.08);
+}
+html{font-size:var(--base);-webkit-text-size-adjust:100%}
+body{font-size:1rem;line-height:1.72;letter-spacing:.002em;text-rendering:optimizeLegibility}
+.weave{opacity:.012}
+
+/* headings: sans, firm but not cramped */
+h1,h2,h3,h4,.brand-t{font-family:var(--sans);letter-spacing:-.018em;font-weight:700;line-height:1.2}
+.hero h1{letter-spacing:-.028em;font-weight:800;line-height:1.05}
+.hero h1 em{font-style:normal;font-weight:800}
+html[data-theme="light"] .hero h1 em{background:linear-gradient(100deg,#8b5f06,#b83a2e 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .score-hero .big{background:linear-gradient(120deg,#8b5f06,#b83a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fontBtn{display:flex;align-items:center;justify-content:center;gap:1px}
+.sec-head h2{letter-spacing:-.022em;font-weight:700}
+.artist h3,.theory h3{letter-spacing:-.012em;font-weight:650}
+
+/* body copy: larger + airier */
+.hero .sub{font-size:clamp(1.02rem,1.35vw,1.14rem);line-height:1.68;color:var(--cream-dim);max-width:54ch}
+.sec-head p{font-size:.95rem;line-height:1.6;color:var(--cream-dim);max-width:58ch}
+.fact{font-size:.95rem;line-height:1.62;gap:13px}
+.fact .b{margin-top:.62em}
+.artist p,.theory .lede{font-size:.95rem;line-height:1.65}
+.theory .lede{color:var(--cream-dim)}
+.tpoint{padding:15px 16px}
+.tpoint b{font-size:.92rem;letter-spacing:0;margin-bottom:4px}
+.tpoint span{font-size:.89rem;line-height:1.6}
+.hook{font-size:.86rem;line-height:1.6;padding:12px 14px}
+.work{font-size:.78rem;padding:5px 11px}
+.role{font-size:.74rem;letter-spacing:.07em;font-weight:600;text-transform:uppercase}
+.yearchip{font-size:.74rem;padding:5px 10px}
+.chip{font-size:.8rem;padding:8px 14px}
+.roster-list li{font-size:.93rem;padding:11px 0;line-height:1.5}
+.roster-head h3{font-size:1.05rem}
+.callout p{font-size:1.03rem;line-height:1.62;font-style:normal}
+.callout small{font-size:.74rem;letter-spacing:.12em}
+.nav a{font-size:.925rem;padding:10px 12px}
+.navlabel{font-size:.66rem;letter-spacing:.22em;color:var(--muted)}
+.brand-t{font-size:1.05rem}
+.brand-t small{font-size:.6rem;letter-spacing:.14em;white-space:nowrap}
+.side-foot b{font-size:.92rem}
+.side-foot span{font-size:.74rem}
+.stat b{font-size:2.2rem}
+.stat span{font-size:.74rem;letter-spacing:.12em}
+.sec-num{font-size:.74rem}
+.mrow{font-size:.91rem}
+.mrow .m,.mrow small{font-size:.76rem}
+.mrow em{font-size:.86rem}
+
+/* cards: solid enough to kill the weave behind text */
+.card{background:color-mix(in srgb, var(--ink-2) 80%, transparent);backdrop-filter:blur(10px)}
+html[data-theme="light"] .card{background:rgba(255,255,255,.9)}
+.card:hover{background:color-mix(in srgb, var(--ink-3) 88%, transparent)}
+html[data-theme="light"] .card:hover{background:#fff}
+
+/* quiz + cards */
+.opt{font-size:.96rem;line-height:1.55;padding:15px 17px}
+.qtext{font-size:clamp(1.1rem,2vw,1.42rem);line-height:1.35;letter-spacing:-.012em}
+.expl{font-size:.9rem;line-height:1.6}
+.qnum{font-size:.74rem}
+.fc-q{font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.3;letter-spacing:-.015em}
+.fc-a{font-size:clamp(.98rem,1.5vw,1.06rem);line-height:1.68}
+.fc-cat,.fc-hint{letter-spacing:.18em}
+.pill{font-size:.86rem;padding:10px 18px}
+.ritem .t{font-size:.94rem}
+.ritem .t small{font-size:.8rem}
+.ritem .cat{font-size:.66rem}
+.foot{font-size:.84rem;line-height:1.65}
+.panel-top h2{font-size:1.25rem}
+.panel-top .sub{font-size:.78rem}
+
+/* headline accents keep character but stay legible */
+.hero-eyebrow{font-size:.7rem;letter-spacing:.2em}
+
+/* ================= UI v3 : WORLD + MOBILE ================= */
+:root{--mx:70vw;--my:22vh;--sy:0px}
+
+/* --- background system --- */
+.world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.w-base{position:absolute;inset:0;background:
+  radial-gradient(130% 80% at 50% -12%, #171226 0%, transparent 58%),
+  radial-gradient(90% 60% at 88% 12%, #20120f 0%, transparent 55%),
+  linear-gradient(180deg,#08080d 0%,#0a0a14 45%,#07070b 100%)}
+html[data-theme="light"] .w-base{background:
+  radial-gradient(130% 80% at 50% -12%, #fff8e9 0%, transparent 60%),
+  radial-gradient(90% 60% at 88% 12%, #ffe9df 0%, transparent 55%),
+  linear-gradient(180deg,#fbf8f0 0%,#f6f2e9 50%,#f1ece0 100%)}
+
+.bg-aurora{position:absolute;inset:-18%;filter:blur(64px) saturate(1.15);opacity:.85;
+  transform:translate3d(0,calc(var(--sy) * -.05),0);will-change:transform}
+.blob{position:absolute;display:block;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;mix-blend-mode:screen}
+.b1{width:56vw;height:56vw;left:-12vw;top:-16vw;background:radial-gradient(circle at 38% 38%,rgba(233,185,79,.62),rgba(233,185,79,0) 62%);animation:blobA 30s ease-in-out infinite alternate}
+.b2{width:52vw;height:52vw;right:-14vw;top:2vh;background:radial-gradient(circle at 60% 40%,rgba(226,104,92,.55),rgba(226,104,92,0) 62%);animation:blobB 38s ease-in-out infinite alternate}
+.b3{width:48vw;height:48vw;left:18vw;bottom:-24vw;background:radial-gradient(circle at 50% 50%,rgba(79,179,165,.42),rgba(79,179,165,0) 62%);animation:blobC 46s ease-in-out infinite alternate}
+.b4{width:38vw;height:38vw;right:6vw;bottom:-12vw;background:radial-gradient(circle at 50% 50%,rgba(143,124,240,.34),rgba(143,124,240,0) 62%);animation:blobA 34s ease-in-out infinite alternate-reverse}
+@keyframes blobA{from{transform:translate3d(0,0,0) scale(1) rotate(0deg)}to{transform:translate3d(5vw,6vh,0) scale(1.18) rotate(18deg)}}
+@keyframes blobB{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-6vw,7vh,0) scale(.92)}}
+@keyframes blobC{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(6vw,-6vh,0) scale(1.2)}}
+html[data-theme="light"] .bg-aurora{opacity:.5;filter:blur(70px) saturate(1.05)}
+html[data-theme="light"] .blob{mix-blend-mode:normal;opacity:.55}
+
+.bg-sun{position:absolute;width:min(1180px,118vw);aspect-ratio:1;right:-24%;top:-34%;opacity:.11;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 30%,rgba(0,0,0,.35) 62%,transparent 82%);
+  mask-image:radial-gradient(closest-side at 50% 50%,#000 30%,rgba(0,0,0,.35) 62%,transparent 82%);
+  animation:sunSpin 240s linear infinite;transform-origin:50% 50%}
+.bg-sun svg{width:100%;height:100%;display:block}
+html[data-theme="light"] .bg-sun{opacity:.13}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+
+.bg-grid{position:absolute;inset:0;color:#f2ede3;opacity:.055;
+  background-image:radial-gradient(currentColor 1px,transparent 1.3px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(125% 95% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 78%);
+  mask-image:radial-gradient(125% 95% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 78%)}
+html[data-theme="light"] .bg-grid{color:#3a3327;opacity:.10}
+
+.bg-dust{position:absolute;inset:0}
+.bg-dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-2);opacity:.5;
+  box-shadow:0 0 8px 1px color-mix(in srgb,var(--gold) 55%,transparent);animation:rise 22s linear infinite}
+.bg-dust i:nth-child(1){left:8%;animation-delay:-2s;animation-duration:26s}
+.bg-dust i:nth-child(2){left:18%;animation-delay:-9s;animation-duration:31s;width:2px;height:2px}
+.bg-dust i:nth-child(3){left:29%;animation-delay:-15s;animation-duration:24s}
+.bg-dust i:nth-child(4){left:38%;animation-delay:-4s;animation-duration:35s;width:2px;height:2px}
+.bg-dust i:nth-child(5){left:47%;animation-delay:-19s;animation-duration:28s}
+.bg-dust i:nth-child(6){left:58%;animation-delay:-7s;animation-duration:33s;width:2px;height:2px}
+.bg-dust i:nth-child(7){left:67%;animation-delay:-23s;animation-duration:25s}
+.bg-dust i:nth-child(8){left:76%;animation-delay:-11s;animation-duration:29s;width:2px;height:2px}
+.bg-dust i:nth-child(9){left:86%;animation-delay:-17s;animation-duration:36s}
+.bg-dust i:nth-child(10){left:94%;animation-delay:-5s;animation-duration:27s}
+@keyframes rise{0%{transform:translateY(105vh) scale(.6);opacity:0}12%{opacity:.55}88%{opacity:.4}100%{transform:translateY(-12vh) scale(1);opacity:0}}
+
+.bg-spot{position:absolute;left:0;top:0;width:min(820px,90vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,185,79,.13),rgba(226,104,92,.06) 42%,transparent 66%);
+  transform:translate3d(var(--mx),var(--my),0) translate(-50%,-50%);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+html[data-theme="light"] .bg-spot{background:radial-gradient(circle,rgba(233,185,79,.22),transparent 66%)}
+
+.bg-vignette{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 10%,transparent 40%,rgba(4,4,10,.55) 100%),
+  linear-gradient(180deg,rgba(4,4,10,.35),transparent 18%,transparent 82%,rgba(4,4,10,.45))}
+html[data-theme="light"] .bg-vignette{background:
+  radial-gradient(120% 90% at 50% 10%,transparent 45%,rgba(120,100,60,.10) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.5),transparent 20%,transparent 85%,rgba(200,180,140,.12))}
+
+/* scroll progress */
+.scrollbar-top{position:fixed;left:0;right:0;top:0;height:3px;z-index:90;pointer-events:none;background:transparent}
+.scrollbar-top i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--gold),var(--coral));
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold) 60%,transparent);transition:width .12s linear}
+
+/* --- mobile section chips (sticky quick-jump) --- */
+.chipbar{display:none}
+@media(max-width:980px){
+  .chipbar{display:block;position:sticky;top:62px;z-index:38;padding:8px 0 10px;
+    background:color-mix(in srgb,var(--ink) 84%,transparent);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line-2)}
+  html[data-theme="light"] .chipbar{background:color-mix(in srgb,#fff 78%,transparent)}
+  .chipbar .track{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chipbar .track::-webkit-scrollbar{display:none}
+  .chipbar a{flex:none;font-size:.83rem;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--cream-dim);white-space:nowrap;transition:.25s}
+  .chipbar a.on{background:linear-gradient(135deg,var(--gold),#d9a13a);color:#141008;border-color:transparent;
+    box-shadow:0 8px 20px -10px color-mix(in srgb,var(--gold) 75%,transparent)}
+}
+
+/* --- top bar: tighter, thumb-friendly --- */
+@media(max-width:700px){
+  .topbar{padding:10px 14px;gap:8px}
+  .iconbtn,.burger{width:42px;height:42px;border-radius:13px}
+  #fontBtn{min-width:42px;padding:0 8px}
+  .searchwrap input{padding:11px 12px 11px 38px;font-size:.92rem}
+  .searchwrap svg{left:12px}
+  .brand-t{font-size:1.02rem}
+}
+
+/* --- cards / sections on phones --- */
+@media(max-width:700px){
+  .wrap{padding:0 15px}
+  .sec{padding-top:26px;scroll-margin-top:120px}
+  .sec-head{gap:8px;margin-bottom:20px;padding-bottom:14px}
+  .sec-head h2{font-size:1.6rem}
+  .sec-head p{font-size:.92rem}
+  .card{padding:18px 17px;border-radius:20px}
+  .artist > .top{padding:18px 17px 0;gap:12px}
+  .artist .body{padding:13px 17px 18px}
+  .avatar{width:42px;height:42px;border-radius:13px;font-size:1rem}
+  .artist h3{font-size:1.08rem}
+  .grid{gap:12px}
+  .fact{font-size:.94rem;gap:11px}
+  .hook{font-size:.86rem}
+  .work{font-size:.76rem}
+  .mnemo{border-radius:18px}
+  .hero{padding-top:26px}
+  .hero h1{font-size:clamp(2.15rem,10.5vw,3rem)}
+  .hero-stats{gap:10px;margin-top:24px}
+  .stat{padding:15px}
+  .stat b{font-size:1.9rem}
+  .stat span{font-size:.7rem}
+  .callout{padding:16px}
+  .roster-head{padding:15px 16px}
+  .roster-list{padding:0 16px}
+  .foot{padding:26px 0 96px}
+  .panel-inner{padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+}
+
+/* touch feedback instead of hover */
+@media(hover:none){
+  .card:hover{transform:none;box-shadow:none;background:color-mix(in srgb, var(--ink-2) 80%, transparent)}
+  .card:active{transform:scale(.993);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+  .opt:hover:not(:disabled){transform:none}
+  .nav a:hover{transform:none}
+}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+
+/* --- flashcards sized for phones --- */
+@media(max-width:600px){
+  .fc{aspect-ratio:auto;height:min(62vh,400px);max-height:none;width:100%}
+  .fc-face{padding:24px 20px 44px;border-radius:22px}
+  .fc-q{font-size:1.3rem;line-height:1.3}
+  .fc-a{font-size:1rem;line-height:1.66}
+  .fc-hint{left:20px;bottom:14px}
+  .fc-stage{gap:16px;justify-content:flex-start;padding-top:6px}
+  .fc-ctrl{gap:10px}
+  .roundbtn{width:52px;height:52px}
+  .panel-top h2{font-size:1.1rem}
+  .qcard{padding:18px 16px;border-radius:20px}
+  .qtext{font-size:1.1rem}
+  .opt{padding:14px 15px;font-size:.94rem}
+  .score-hero{padding:12px 0}
+}
+
+/* --- back to top --- */
+.totop{position:fixed;right:18px;bottom:22px;z-index:75;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--ink-2) 85%,transparent);
+  backdrop-filter:blur(12px);box-shadow:var(--shadow);opacity:0;transform:translateY(14px);pointer-events:none;transition:.4s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+html[data-theme="light"] .totop{background:rgba(255,255,255,.9)}
+@media(max-width:980px){.totop{display:none}}
+
+/* --- hero flourish --- */
+.hero h1 em{background:linear-gradient(100deg,var(--gold-2),var(--coral) 45%,var(--gold-2) 78%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 12s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+html[data-theme="light"] .hero h1 em{background-image:linear-gradient(100deg,#8b5f06,#b83a2e 45%,#8b5f06 78%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:980px){
+  .topbar{background:color-mix(in srgb,var(--ink) 96%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+  html[data-theme="light"] .topbar{background:color-mix(in srgb,#fff 96%,transparent)}
+  .chipbar{background:color-mix(in srgb,var(--ink) 95%,transparent)}
+  html[data-theme="light"] .chipbar{background:color-mix(in srgb,#fff 95%,transparent)}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1600px){
+  :root{--maxw:1340px}
+  .g2,.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.bg-aurora,.blob,.bg-sun,.bg-dust i,.hero h1 em{animation:none!important}}
+
+/* phone performance + flashcard fit */
+@media(max-width:700px){
+  .bg-aurora{filter:blur(46px);opacity:.72}
+  .bg-sun{opacity:.085;animation:none}
+  .bg-dust i:nth-child(n+6){display:none}
+}
+@media(max-width:600px){
+  .fc{height:min(58vh,360px)}
+}
+
+</style>
+</head>
+<body>
+<div class="world" id="world" aria-hidden="true">
+  <div class="w-base"></div>
+  <div class="bg-aurora">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+  <div class="bg-sun">
+    <svg viewBox="0 0 600 600">
+      <defs><radialGradient id="sung" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f7dc9c" stop-opacity=".9"/><stop offset="1" stop-color="#e2685c" stop-opacity="0"/>
+      </radialGradient></defs>
+      <g stroke="url(#sung)" stroke-width="1.1" fill="none">
+        <circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="205"/><circle cx="300" cy="300" r="262"/>
+      </g>
+      <g stroke="#e9b94f" stroke-width="1" opacity=".55">
+        <path d="M300 300 300 20M300 300 320 22M300 300 280 22M300 300 560 130M300 300 552 152M300 300 560 108M300 300 470 470M300 300 486 452M300 300 452 486M300 300 40 130M300 300 48 152M300 300 40 108M300 300 130 470M300 300 114 452M300 300 148 486M300 300 580 300M300 300 580 320M300 300 580 280M300 300 20 300M300 300 20 320M300 300 20 280"/>
+      </g>
+    </svg>
+  </div>
+  <div class="bg-grid"></div>
+  <div class="bg-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bg-spot" id="spot"></div>
+  <div class="bg-vignette"></div>
+</div>
+<div class="grain"></div>
+<div class="scrollbar-top"><i id="scrollProg"></i></div>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg class="sunmark" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc9c"/><stop offset="1" stop-color="#e2685c"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="15" fill="url(#g1)"/>
+        <g stroke="url(#g1)" stroke-width="3.2" stroke-linecap="round">
+          <path d="M50 22V8M50 78v14M22 50H8M78 50h14M30 30l-10-10M70 30l10-10M30 70l-10 10M70 70l10 10"/>
+        </g>
+      </svg>
+      <div class="brand-t">Alagad ng Sining<small>2 modules · reviewer</small></div>
+    </div>
+    <div class="navlabel">Contents</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <svg class="ring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="ringFg" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+      <div><b id="progTxt">0%</b><span id="progSub">0 of 0 reviewed</span></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div>
+    <header class="topbar">
+      <button class="iconbtn burger" id="burger" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="searchwrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search artist, award, theory…" aria-label="Search reviewer">
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="tb-actions">
+        <button class="pill" id="openFlash" data-open="flash" title="Flashcards (F)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v10"/></svg>
+          <span class="lbl">Flashcards</span>
+        </button>
+        <button class="pill gold" id="openQuiz" data-open="quiz" title="Quiz (Q)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4 13 4 4L20 5"/></svg>
+          <span class="lbl">Take quiz</span>
+        </button>
+        <button class="iconbtn" id="fontBtn" aria-label="Text size" title="Text size" style="width:auto;min-width:38px;padding:0 10px;font-size:.8rem;font-weight:700;gap:2px">A<span style="font-size:.62rem;opacity:.6;font-weight:600">+</span></button>
+        <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main"></main>
+
+    <footer class="foot">
+      <div class="wrap row">
+        <div>Reviewer built from <b>“Order of National Artists of the Philippines”</b> &amp; <b>“Theories Based on the Functions of Art.”</b><br>
+          Award years and some details are supplementary reference — always double-check against your module and our class notes.</div>
+        <div><a href="#overview">↑ Back to top</a></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="tabbar">
+  <button data-scroll="#overview"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button data-open="flash"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v10"/></svg>Cards</button>
+  <button class="gold" data-open="quiz"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4 13 4 4L20 5"/></svg>Quiz</button>
+  <button data-open="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
+</div>
+
+<!-- ============ PANELS ============ -->
+<div class="panel" id="flashPanel">
+  <div class="panel-inner">
+    <div class="panel-top">
+      <div><h2>Flashcards</h2><div class="sub" id="flashSub">Tap card to flip · ← → to move</div></div>
+      <button class="x" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <div class="fc-stage">
+        <div class="fc" id="fc">
+          <div class="fc-in">
+            <div class="fc-face front"><div class="fc-cat" id="fcCat">Category</div><div class="fc-q" id="fcQ">Question</div><div class="fc-hint">Tap to reveal</div></div>
+            <div class="fc-face back"><div class="fc-cat">Answer</div><div class="fc-a" id="fcA">Answer</div><div class="fc-hint">Tap to flip back</div></div>
+          </div>
+        </div>
+        <div class="fc-ctrl">
+          <button class="roundbtn" id="fcPrev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg></button>
+          <span class="fc-count" id="fcCount">1 / 1</span>
+          <button class="roundbtn" id="fcNext" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="pill" id="fcShuffle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="quizPanel">
+  <div class="panel-inner">
+    <div class="panel-top">
+      <div><h2>Practice quiz</h2><div class="sub" id="quizSub">20 questions</div></div>
+      <button class="x" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="panel-body" id="quizBody"></div>
+  </div>
+</div>
+
+<div class="panel" id="searchPanel">
+  <div class="panel-inner">
+    <div class="panel-top">
+      <div><h2>Search</h2><div class="sub">Artists · works · awards · theories</div></div>
+      <button class="x" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <div class="searchwrap" style="max-width:none">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput2" type="search" placeholder="Try “Locsin”, “Sarimanok”, “P750,000”…">
+      </div>
+      <div class="res" id="searchRes"></div>
+    </div>
+  </div>
+</div>
+
+<button class="totop" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DATA — from the two uploaded modules
+   ========================================================= */
+const ARTISTS = {
+  painting:[
+    {id:"amorsolo",name:"Fernando Amorsolo",field:"Painting",year:"1972",
+     facts:[
+       "<b>Realistic / naturalistic</b> painter — and the <b>very first recipient</b> of the National Artist award.",
+       "Known for masterful handling of Philippine sunlight and rural life."
+     ],
+     works:["Planting Rice","Dalagang Bukid","Antipolo","The Burning of Manila"],
+     hook:"Deck order #1 — if the question says “first National Artist,” it's Amorsolo."},
+    {id:"manansala",name:"Vicente Manansala",field:"Painting",year:"1981",
+     facts:[
+       "One of the most popular <b>progressive artists</b> in the country.",
+       "Subject matter: <b>pastoral, provincial, still life of fish and fruits</b> — with his own style of <b>cubism</b>."
+     ],
+     works:["Prayer Before the Meal","Stations of the Cross"],
+     hook:"Fish + fruit + farmers, broken into planes → Manansala's transparent cubism."},
+    {id:"joya",name:"Jose T. Joya",field:"Painting",year:"2003",
+     facts:[
+       "Graduated <b>Magna Cum Laude</b> at the University of the Philippines.",
+       "Became interested in <b>abstract expressionism</b>."
+     ],
+     works:["Barter of Panay","Cadmium Red Square","Bougain Ville"],
+     hook:"“Magna cum laude + abstract expressionism” = Joya."},
+    {id:"edades",name:"Victorio Edades",field:"Painting",year:"1976",
+     facts:[
+       "<b>Father of Modern Philippine Painting.</b>",
+       "One of the <b>“triumvirate of Modern Art”</b> with Carlos “Botong” Francisco and Galo Ocampo."
+     ],
+     works:["The Builders","Portrait of a Woman"],
+     hook:"Triumvirate = <b>E</b>dades · <b>F</b>rancisco · <b>O</b>campo (Galo)."},
+    {id:"botong",name:"Carlos “Botong” Francisco",field:"Painting",year:"1973",
+     facts:[
+       "<b>Outstanding mural painter.</b>",
+       "One of the triumvirates of Modern Art."
+     ],
+     works:["First Mass at Limasawa","Bayanihan","Filipino Struggles Through History"],
+     hook:"Murals of history → Botong. “First Mass at Limasawa” is his signature."},
+    {id:"luz",name:"Arturo Luz",field:"Painting",year:"1997",
+     facts:[
+       "Abstract painter, printmaker, sculptor, designer, and <b>art administrator</b>.",
+       "Founding member of the modern <b>Neo-Realist school</b> in the Philippines; one of the triumvirates of Modern Art."
+     ],
+     works:["Terrazzo Floor at UP Chapel","Candle Vendors"],
+     hook:"Geometry + restraint: the terrazzo floor is architecture-scale abstraction."},
+    {id:"ocampo",name:"Hernando Ocampo",field:"Painting",year:"1991",
+     facts:[
+       "Associated with the <b>Neo-Realism</b> style in art.",
+       "A leading <b>radical modernist</b> artist in the Philippines."
+     ],
+     works:["Dancing Mutants","Genesis"],
+     hook:"“Radical modernist” is the phrase that belongs to Ocampo."},
+    {id:"legaspi",name:"Cesar Legaspi",field:"Painting",year:"1990",
+     facts:[
+       "Used <b>“gadgets”</b> in the elements of painting.",
+       "Served as an <b>art director</b> before going full-time in his visual art practice."
+     ],
+     works:["Sea of Gold","Frugal Meal"],
+     hook:"“Gadgets” is a one-word giveaway for Legaspi."},
+    {id:"bencab",name:"Benedicto Cabrera (BenCab)",field:"Painting · Sculpture",year:"2006",
+     facts:[
+       "A painter <b>and</b> sculptor.",
+       "Known for his <b>mother-and-child</b> portrayals and <b>ethnic motifs</b>."
+     ],
+     works:["Variations of Sabel","Tres Marias"],
+     hook:"Sabel — the draped woman he kept returning to — is BenCab's icon."}
+  ],
+  sculpture:[
+    {id:"tolentino",name:"Guillermo Tolentino",field:"Sculpture",year:"1973",
+     facts:[
+       "The <b>classical master</b> of Philippine sculpture.",
+       "Proponent of the <b>academic tradition</b> in sculpture."
+     ],
+     works:["Oblation (UP)","Bonifacio Monument"],
+     hook:"Classical + academic = Tolentino. Oblation is the giveaway."},
+    {id:"abueva",name:"Napoleon Abueva",field:"Sculpture",year:"1976",
+     facts:[
+       "<b>First modern Filipino sculptor.</b>",
+       "One of the <b>10 Outstanding Young Men of the Philippines (1959)</b>."
+     ],
+     works:["The Transfiguration","Spirit of Business","Double-sided Crucifix"],
+     hook:"“First modern” + TOYM 1959 = Abueva, the “Father of Modern Philippine Sculpture.”"},
+    {id:"imao",name:"Abdulmari Asia Imao",field:"Visual Arts · Sculpture",year:"2006",
+     facts:[
+       "The <b>first Moro</b> to receive the recognition.",
+       "Also a painter, photographer, ceramist, cultural researcher, documentary filmmaker, writer, and <b>patron of Philippine Muslim art and culture</b>."
+     ],
+     works:["Sarimanok","Calligraphic Work in UP"],
+     hook:"Sarimanok + okir motifs = Imao, the first Moro National Artist."}
+  ]
+};
+
+const ARCHITECTS = [
+  {id:"nakpil",name:"Juan F. Nakpil",year:"1973",num:"ONE Nakpil",
+   facts:[
+     "Architect, teacher, and civic leader — a <b>pioneer and innovator</b> in Philippine architecture.",
+     "His greatest contribution: the belief that there is such a thing as <b>Philippine Architecture</b>, reflecting our traditions and culture.",
+     "Because of his zealous representation, <b>private Filipino architects and engineers can now participate</b> in the design and execution of government projects."
+   ],
+   works:["1937 International Eucharistic Congress altar","Quiapo Church (rebuilt & enlarged, 1930 — added a dome and a second belfry)"],
+   hook:"“One” Nakpil = the first/ONE National Artist for Architecture."},
+  {id:"antonio",name:"Pablo S. Antonio",year:"1976",num:"Pablo AnTWOnio",
+   facts:[
+     "Pioneered <b>modern Philippine architecture</b> — grounded on simplicity, no clutter; clean and smooth lines.",
+     "His son Pablo Jr. on him: <i>“For our father, every line must have a meaning, a purpose. For him, function comes first before elegance or form.”</i>",
+     "Signature: <b>maximum use of natural light and cross ventilation</b>."
+   ],
+   works:["Ide Building","Capitan Luis Gonzaga Building","Galaxy Theatre","White Cross Orphanage"],
+   hook:"“Two” in An-TWO-nio = 1976, the second architecture award."},
+  {id:"locsin",name:"Leandro V. Locsin",year:"1990",num:"Leandro TATLOcsin",
+   facts:[
+     "Reshaped the urban landscape with architecture reflective of Philippine art and culture.",
+     "True Philippine Architecture = “the product of two great streams of culture, the oriental and the occidental… to produce a new object of profound harmony.”",
+     "Themes: <b>floating volume</b>, the <b>duality of light and heavy</b>, buoyant and massive."
+   ],
+   works:["CCP Main Theater","Philippine International Convention Center","Istana Nurul Iman","1955–1994: 75 residences + 88 buildings (11 churches, 23 public, 48 commercial, 6 hotels, an airport terminal)"],
+   hook:"TATLO (three) Locsin = 1990 — third architecture award."},
+  {id:"santos",name:"Ildefonso P. Santos, Jr.",year:"2006",num:"IV (4) Santos",
+   facts:[
+     "Pioneered the practice of <b>landscape architecture</b> in the Philippines.",
+     "Four decades of work: hundreds of parks, plazas, gardens, and outdoor settings.",
+     "Grew up in Malabon; first mark was the <b>Makati Commercial Center</b> — a new concept of outdoor shopping with landscaped walks, fountains and sculptures."
+   ],
+   works:["Makati Commercial Center","Paco Park (seminal public landscape)","UP Diliman campus landscaping"],
+   hook:"IV Santos = 2006, the fourth architecture award."},
+  {id:"zaragoza",name:"José María V. Zaragoza",year:"2014",num:"—",
+   facts:[
+     "Name is <b>synonymous with modern ecclesiastical architecture</b>.",
+     "Graduated from UST in 1936; passed the licensure exam in 1938 to become the <b>82nd architect of the Philippines</b>.",
+     "Studied at the <b>International Institute of Liturgical Art (IILA) in Rome</b> in the late 1950s — setting new standards for mid-century Catholic churches."
+   ],
+   works:["Santo Domingo Church","Our Lady of Rosary in Tala","Don Bosco Church","Convent of the Pink Sisters","San Beda Convent","Villa San Miguel","Pius XII Center","Union Church"],
+   hook:"Also prolific in secular work: 36 office buildings, 4 hotels, 2 hospitals, 5 housing projects, 270+ residences."},
+  {id:"manosa",name:"Francisco T. Mañosa",year:"2018",num:"FranSIXco T. Mañosa",
+   facts:[
+     "For more than <b>60 years</b>, Ar. Bobby Mañosa <b>designed Filipino</b>.",
+     "From the 1960s landmark <b>Sulo Hotel</b> until retirement around 2015 — original Filipino forms and refined details.",
+     "He was the heart and soul of a <b>Philippine architectural movement</b>."
+   ],
+   works:["Sulo Hotel","Coconut Palace","EDSA Shrine","San Miguel Building"],
+   hook:"SIX in Fran-SIX-co = 2018, the sixth architecture award."},
+  {id:"formoso",name:"Gabriel P. Formoso",year:"2026",num:"Gabriel = 7 · Formoso = 7",
+   facts:[
+     "A towering figure in <b>post-war Philippine architecture</b>; career spanned five decades.",
+     "Reshaped the skyline of <b>Makati Central Business District</b>.",
+     "UST 1937; among the earliest licensed architects (<b>Registration No. 99</b>).",
+     "Philosophy: clean rigid geometry, monochromatic palette, honest expression of materials — <b>“masculine-looking” rubble walls</b>, bold-lined fascias, exposed concrete."
+   ],
+   works:["Manila Peninsula","Pacific Star Building","Bangko Sentral ng Pilipinas","Asian Institute of Management"],
+   hook:"Count trick from the deck: first name and last name both have <b>7</b> letters."}
+];
+
+const ROSTER = [
+  {cat:"Cinema",people:["Lamberto V. Avellana","Lino Brocka","Ishmael Bernal","Manuel Conde","Gerardo de Leon","Fernando Poe Jr.","Eddie S. Romero","Kidlat Tahimik","Marilou Diaz Abaya","Nora Aunor","Ricky Lee"]},
+  {cat:"Literature",people:["Francisco Arcellana","Edith L. Tiempo","Bienvenido Lumbera","N.V.M. Gonzalez","Virgilio S. Almario","Cirilo F. Bautista","Nick Joaquin","Amado V. Hernandez","Lazaro Francisco","F. Sionil Jose","Carlos P. Romulo","Jose Garcia Villa","Alejandro Roces","Rolando S. Tinio","Levi Celerio","Resil B. Mojares","Ramon L. Muzones","Gemino H. Abad"]},
+  {cat:"Music",people:["Antonino Buenaventura","Jose Maceda","Lucrecia R. Kasilag","Ernani J. Cuenco","Lucio San Pedro","Antonio J. Molina","Francisco Feliciano","Levi Celerio","Ramon P. Santos","Jovita Fuentes","Felipe Padilla de Leon","Andrea Veneracion","Honorata “Atang” dela Rama","Ryan Cayabyab","Fides Cuyugan-Asensio"]},
+  {cat:"Dance",people:["Francisca Reyes Aquino","Ramon Obusan","Alice Reyes","Leonor Orosa Goquingco","Lucrecia Reyes-Urtula","Agnes Locsin"]},
+  {cat:"Theater",people:["Daisy Avellana","Rolando S. Tinio","Wilfrido Ma. Guerrero","Honorata “Atang” dela Rama","Salvador F. Bernal","Severino Montano","Lamberto V. Avellana","Amelia Lapeña-Bonifacio","Tony Mabesa"]},
+  {cat:"Fashion Design",people:["Ramon Valera","Salvacion Lim-Higgins"]},
+  {cat:"Theater Design",people:["Salvador F. Bernal"]},
+  {cat:"Historical Literature",people:["Carlos Quirino"]}
+];
+
+const THEORIES = [
+  {id:"t-artsake",tag:"Theory 01",title:"Art for Art's Sake",
+   lede:"Art has value in itself — it does not need to be useful, moral, or instructive to matter.",
+   points:[
+     {t:"Intrinsic value",d:"Art has inherent worth, independent of any external purpose or function."},
+     {t:"Aesthetic experience",d:"Appreciation of art is a purely subjective, emotional, and contemplative experience."},
+     {t:"Creative expression",d:"Art is a means of self-expression — the artist's vision and technique are the sole focus."}
+   ]},
+  {id:"t-religion",tag:"Theory 02",title:"Religion and Art",
+   lede:"Before art was put into museums, it mostly served as the visual language of religion.",
+   points:[
+     {t:"Spiritual expression",d:"Art conveys religious beliefs, rituals, and spiritual experiences."},
+     {t:"Iconography",d:"Religious art uses symbolic representations to depict sacred figures and narratives."},
+     {t:"Inspiration",d:"Art can serve as a means of spiritual inspiration and personal enlightenment."}
+   ]},
+  {id:"t-morality",tag:"Theory 03",title:"Morality in Art",
+   lede:"Does art have a duty to be good? This theory says art can shape — or challenge — how we live.",
+   points:[
+     {t:"Social commentary",d:"Art critiques societal norms, challenges political systems, and advocates for moral causes."},
+     {t:"Moral instruction",d:"Art conveys ethical lessons, promotes virtuous behavior, and shapes cultural values."},
+     {t:"Empathy and emotion",d:"Engaging with art fosters deeper understanding and compassion for the human experience."}
+   ]},
+  {id:"t-compare",tag:"Theory 04",title:"Theories Based on Comparisons Between the Arts",
+   lede:"Comparing art forms to find what they share — and what only one of them can do.",
+   points:[
+     {t:"Interdisciplinary connections",d:"Relationships and similarities between painting, music, literature, and more."},
+     {t:"Shared principles",d:"Universal elements that underlie the creative process across disciplines."},
+     {t:"Synesthetic experiences",d:"How the senses can be stimulated and intertwined through multiple art forms."}
+   ]},
+  {id:"t-poetry",tag:"Comparison 04.1",title:"Art as Poetry",
+   lede:"A painting can rhyme, a poem can be seen. Example from the deck: Bosch's <i>The Garden of Earthly Delights</i>.",
+   points:[
+     {t:"Linguistic imagery",d:"Art employs poetic techniques — metaphor, symbolism, rhythmic composition."},
+     {t:"Emotional expression",d:"Both art and poetry evoke deep emotions and capture the human experience."},
+     {t:"Narrative storytelling",d:"Artworks and poems convey narratives through visual and literary means."}
+   ]},
+  {id:"t-finearts",tag:"Comparison 04.2",title:"Fine Arts: Painting · Sculpture · Architecture",
+   lede:"Three spatial arts, three different demands on the maker and the viewer.",
+   points:[
+     {t:"Painting",d:"Mastery of technique and media; expressive, emotive, conceptual."},
+     {t:"Sculpture",d:"Three-dimensional form and space; tactile, physical, monumental."},
+     {t:"Architecture",d:"Structural design and engineering; functional, aesthetic, symbolic."}
+   ]},
+  {id:"t-music",tag:"Comparison 04.3",title:"Art as Music",
+   lede:"Rhythm, harmony, and tempo are not only for the ear.",
+   points:[
+     {t:"Rhythm and composition",d:"Art and music use rhythm, balance, and harmony to create a cohesive whole."},
+     {t:"Emotive expression",d:"Both evoke emotions, conveying moods and subjective experiences."},
+     {t:"Sensory engagement",d:"Engaging with art and music stimulates multiple senses for an immersive experience."}
+   ]},
+  {id:"t-symbolic",tag:"Theory 05",title:"Symbolic Communication Theory",
+   lede:"Art is a language without words.",
+   points:[
+     {t:"Nonverbal expression",d:"Art communicates in ways that transcend spoken or written language."},
+     {t:"Symbolic meaning",d:"Artworks convey complex ideas, emotions, and messages through symbols and metaphors."},
+     {t:"Cultural transmission",d:"Art preserves and transmits cultural values, beliefs, and traditions."}
+   ]},
+  {id:"t-semiotics",tag:"Theory 05.1",title:"Semiotics",
+   lede:"The study of signs: everything in an artwork can be read as something that stands for something else.",
+   points:[
+     {t:"Signs and symbols",d:"We read an artwork the way we read a text — through signs that carry meaning."},
+     {t:"Symbolic communication",d:"Meaning is produced and exchanged, not simply stored inside the object."}
+   ]},
+  {id:"t-institution",tag:"Theory 06",title:"Institutional Theory",
+   lede:"What makes something art? Often: who says so, and where it is shown.",
+   points:[
+     {t:"Art world context",d:"The status and meaning of an artwork are determined by its acceptance and recognition within the art world."},
+     {t:"Social validation",d:"Museums, galleries, and critics validate and define what is considered art."},
+     {t:"Conceptual framing",d:"How a work is presented and contextualized influences interpretation and perceived value."}
+   ]}
+];
+
+/* ---------- QUIZ BANK ---------- */
+const QUIZ = [
+  {q:"Which law established the Order of National Artists?",o:["Presidential Decree No. 208","Republic Act 7355","Presidential Decree No. 1003","Republic Act 8491"],a:0,
+   e:"PD No. 208 was signed by President Ferdinand Marcos Sr. in June 1973."},
+  {q:"Which two agencies administer the Order of National Artists?",o:["NCCA and CCP","NCCA and DepEd","CCP and NHCP","CHED and NCCA"],a:0,
+   e:"It is administered by the NCCA and the CCP, and conferred by the President."},
+  {q:"Who was the very first recipient of the National Artist award?",o:["Fernando Amorsolo","Victorio Edades","Guillermo Tolentino","Vicente Manansala"],a:0,
+   e:"Amorsolo — a realistic/naturalistic painter — is deck entry #1 and the first awardee."},
+  {q:"Who is called the Father of Modern Philippine Painting?",o:["Victorio Edades","Hernando Ocampo","Carlos “Botong” Francisco","Jose Joya"],a:0,
+   e:"Edades, part of the triumvirate of Modern Art with Botong Francisco and Galo Ocampo."},
+  {q:"Which three artists form the “triumvirate of Modern Art”?",o:["Edades, Botong Francisco, Galo Ocampo","Amorsolo, Joya, Luz","Manansala, Legaspi, Ocampo","BenCab, Imao, Abueva"],a:0,
+   e:"Edades · Carlos “Botong” Francisco · Galo Ocampo."},
+  {q:"“First Mass at Limasawa,” “Bayanihan,” and “Filipino Struggles Through History” belong to…",o:["Carlos “Botong” Francisco","Vicente Manansala","Arturo Luz","Cesar Legaspi"],a:0,
+   e:"Botong Francisco — the outstanding mural painter."},
+  {q:"Who graduated Magna Cum Laude at UP and is associated with abstract expressionism?",o:["Jose T. Joya","Arturo Luz","Hernando Ocampo","Benedicto Cabrera"],a:0,
+   e:"Jose Joya — works include Barter of Panay and Cadmium Red Square."},
+  {q:"Which painter is described as using “gadgets” in the elements of painting?",o:["Cesar Legaspi","Vicente Manansala","Jose Joya","Fernando Amorsolo"],a:0,
+   e:"Legaspi (Sea of Gold, Frugal Meal) worked as an art director before going full-time."},
+  {q:"“Dancing Mutants” and “Genesis” are works by…",o:["Hernando Ocampo","Cesar Legaspi","Arturo Luz","BenCab"],a:0,
+   e:"Ocampo — Neo-Realism; a leading radical modernist."},
+  {q:"BenCab is best known for which recurring subject?",o:["Sabel / mother-and-child","Rice planters","Fish vendors","Bandaged figures"],a:0,
+   e:"Variations of Sabel and Tres Marias — mother-and-child portrayals with ethnic motifs."},
+  {q:"Who is the classical master of Philippine sculpture and proponent of the academic tradition?",o:["Guillermo Tolentino","Napoleon Abueva","Abdulmari Imao","Anastacio Caedo"],a:0,
+   e:"Tolentino — Oblation (UP) and the Bonifacio Monument."},
+  {q:"Who is the first modern Filipino sculptor?",o:["Napoleon Abueva","Guillermo Tolentino","Abdulmari Imao","Eduardo Castrillo"],a:0,
+   e:"Abueva — one of the 10 Outstanding Young Men of the Philippines (1959)."},
+  {q:"Who was the first Moro to receive the National Artist recognition?",o:["Abdulmari Asia Imao","Napoleon Abueva","Kidlat Tahimik","Carlos Quirino"],a:0,
+   e:"Imao — painter, photographer, ceramist, filmmaker, writer, patron of Muslim art; “Sarimanok.”"},
+  {q:"Which architect rebuilt and enlarged Quiapo Church in 1930, adding a dome and a second belfry?",o:["Juan F. Nakpil","Pablo S. Antonio","Leandro Locsin","José María Zaragoza"],a:0,
+   e:"Nakpil (1973) — “ONE Nakpil”; he also designed the 1937 International Eucharistic Congress altar."},
+  {q:"“Floating volume” and the duality of light and heavy describe the work of…",o:["Leandro V. Locsin","Francisco Mañosa","Gabriel Formoso","Ildefonso Santos Jr."],a:0,
+   e:"Locsin (1990) — synthesis of oriental and occidental culture in concrete."},
+  {q:"Who pioneered landscape architecture as a practice in the Philippines?",o:["Ildefonso P. Santos, Jr.","Pablo S. Antonio","Leandro Locsin","Juan Nakpil"],a:0,
+   e:"Santos Jr. — Makati Commercial Center and the seminal public landscape, Paco Park."},
+  {q:"Which architect is called “synonymous with modern ecclesiastical architecture”?",o:["José María V. Zaragoza","Francisco Mañosa","Gabriel Formoso","Pablo Antonio"],a:0,
+   e:"Zaragoza — the 82nd architect of the Philippines; studied at the IILA in Rome."},
+  {q:"Francisco Mañosa's landmark 1960s design that began his “designing Filipino” career was…",o:["Sulo Hotel","Coconut Palace","EDSA Shrine","Istana Nurul Iman"],a:0,
+   e:"The Sulo Hotel — after which he built original Filipino forms for 60+ years."},
+  {q:"Gabriel P. Formoso's most recognizable signature is…",o:["“Masculine-looking” rubble walls and exposed concrete","Curved shell roofs","Bamboo-and-nipa structures","Neon-lit postmodern facades"],a:0,
+   e:"Clean rigid geometry, monochromatic palette, bold fascias — Manila Peninsula, BSP, AIM."},
+  {q:"A living National Artist receives a one-time cash award of…",o:["₱200,000","₱100,000","₱150,000","₱750,000"],a:0,
+   e:"₱200,000 one-time, plus a ₱50,000 monthly lifetime stipend and medical benefits up to ₱750,000 annually."},
+  {q:"For posthumous awardees, the cash award given to legal heirs is…",o:["₱150,000","₱200,000","₱100,000","₱50,000"],a:0,
+   e:"₱150,000, plus commemorations and ceremonial events celebrating their contribution."},
+  {q:"What does GAMABA stand for?",o:["Gawad sa Manlilikha ng Bayan","Gawad sa Malikhaing Bayan","Gawad sa Manlilikha ng Bansa","Gawad sa Mahusay na Bayani"],a:0,
+   e:"Also called the National Living Treasure Award."},
+  {q:"GAMABA requires that the candidate's folk art tradition be in existence and documented for at least…",o:["50 years","25 years","100 years","10 years"],a:0,
+   e:"Fifty years — criterion (d) Folk art tradition."},
+  {q:"The GAMABA monthly stipend for life is…",o:["₱14,000","₱50,000","₱10,000","₱75,000"],a:0,
+   e:"₱100,000 initial grant plus ₱14,000 monthly for life, ₱75,000 medical, and funeral assistance."},
+  {q:"Which theory holds that art has inherent worth, independent of any external purpose?",o:["Art for Art's Sake","Institutional Theory","Symbolic Communication Theory","Religion and Art"],a:0,
+   e:"Art for Art's Sake — intrinsic value, aesthetic experience, creative expression."},
+  {q:"Which theory argues that museums, galleries, and critics define what counts as art?",o:["Institutional Theory","Art as Poetry","Art as Music","Semiotics"],a:0,
+   e:"Institutional Theory — art world context, social validation, conceptual framing."},
+  {q:"In “Art as Poetry,” which technique is shared by art and poetry?",o:["Metaphor and symbolism","Cross ventilation","Terrazzo casting","Cubism"],a:0,
+   e:"Linguistic imagery — plus emotional expression and narrative storytelling."},
+  {q:"Under the Fine Arts comparison, architecture is described as…",o:["Functional, aesthetic, symbolic","Tactile, physical, monumental","Expressive, emotive, conceptual","Repetitive, rhythmic, tonal"],a:0,
+   e:"Painting = expressive/emotive/conceptual; sculpture = tactile/physical/monumental."},
+  {q:"Which set are the GAMABA criteria?",o:["Technical skill, artistic quality, community tradition, folk art tradition, character and integrity","Intrinsic value, aesthetic experience, creative expression","Rank, medallion, cash award, state funeral","Spiritual expression, iconography, inspiration"],a:0,
+   e:"Five minimum criteria; incentives are separate (medallion, grants, medical, funeral assistance)."},
+  {q:"The Ateneo Art Awards (AAA) recognize artists who are…",o:["35 years old and younger","Under 20 only","Any age, once a decade","Students of CCP workshops"],a:0,
+   e:"AAA is yearly and recognizes work by artists 35 and younger; the CCP gives the Thirteen Artists Awards to young artists."}
+];
+
+/* ---------- FLASHCARDS ---------- */
+const CARDS = [];
+ARTISTS.painting.forEach(a=>CARDS.push({cat:"Painting · "+a.year, q:a.name, a:a.facts.join(" ")+" <br><br><b>Works:</b> "+a.works.join(" · ")}));
+ARTISTS.sculpture.forEach(a=>CARDS.push({cat:"Sculpture · "+a.year, q:a.name, a:a.facts.join(" ")+" <br><br><b>Works:</b> "+a.works.join(" · ")}));
+ARCHITECTS.forEach(a=>CARDS.push({cat:"Architecture · "+a.year, q:a.name, a:a.facts.join(" ")+" <br><br><b>Works:</b> "+a.works.map(w=>w.split(" (")[0]).join(" · ")}));
+THEORIES.forEach(t=>CARDS.push({cat:t.tag, q:t.title+" — what does it say?", a:t.points.map(p=>"<b>"+p.t+":</b> "+p.d).join(" ")}));
+CARDS.push({cat:"The Order",q:"How was the Order of National Artists established?",a:"<b>Presidential Decree No. 208</b>, signed by President Ferdinand Marcos Sr. in <b>June 1973</b>. Administered by the <b>NCCA and CCP</b>; conferred by the President."});
+CARDS.push({cat:"The Order",q:"Benefits of a living National Artist?",a:"Gold-plated medallion (BSP) · <b>₱200,000</b> one-time cash · medical & hospitalization up to <b>₱750,000/yr</b> · <b>₱50,000</b> monthly lifetime stipend · lifetime GSIS/private insurance · state funeral."});
+CARDS.push({cat:"The Order",q:"If the award is posthumous?",a:"<b>₱150,000</b> cash award to legal heirs, plus cultural commemorations and ceremonial events celebrating the artist's contributions."});
+CARDS.push({cat:"GAMABA",q:"What is a Manlilikha ng Bayan?",a:"A citizen or group of citizens engaged in any traditional art uniquely Filipino, whose distinctive skills have reached a high level of technical and artistic excellence and have been passed on to and widely practiced by the present generation with the same degree of competence."});
+CARDS.push({cat:"GAMABA",q:"GAMABA incentives?",a:"Gold medallion · <b>₱100,000</b> initial grant + <b>₱14,000</b> monthly stipend for life · <b>₱75,000</b> medical and hospitalization · funeral assistance and a tribute fit for a national living treasure."});
+CARDS.push({cat:"Architecture mnemonic",q:"The 7 architecture NAs in order?",a:"<b>ONE</b> Nakpil (1973) · Pablo An<b>TWO</b>nio (1976) · Leandro <b>TATLO</b>csin (1990) · <b>IV</b> Santos (2006) · Zaragoza (2014) · Fran<b>SIX</b>co Mañosa (2018) · Formoso (2026, 7 letters per name)."});
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+const esc = s=>String(s);
+
+const SECTIONS = [
+  {id:"overview",num:"00",nav:"Overview"},
+  {id:"order",num:"01",nav:"The Order"},
+  {id:"painting",num:"02",nav:"Painting"},
+  {id:"sculpture",num:"03",nav:"Sculpture"},
+  {id:"architecture",num:"04",nav:"Architecture"},
+  {id:"gamaba",num:"05",nav:"GAMABA"},
+  {id:"roster",num:"06",nav:"Other Categories"},
+  {id:"theories",num:"07",nav:"Theories of Art"},
+  {id:"recall",num:"08",nav:"Quick Recall"}
+];
+
+/* --- nav --- */
+$("#nav").innerHTML = SECTIONS.map(s=>
+  `<a href="#${s.id}" data-sec="${s.id}"><span class="dot"></span>${s.nav}</a>`).join("")
+  + `<div class="navlabel" style="padding-left:12px">Practice</div>
+     <a href="#" data-open="flash"><span class="dot"></span>Flashcards</a>
+     <a href="#" data-open="quiz"><span class="dot"></span>Quiz</a>`;
+
+/* --- pieces --- */
+function initials(name){
+  const clean = name.replace(/[“”"]/g,"").replace(/\(.*?\)/g,"");
+  const parts = clean.trim().split(/\s+/).filter(w=>/^[A-Za-zÑñ]/.test(w));
+  return ((parts[0]||"")[0]||"") + ((parts[parts.length-1]||"")[0]||"");
+}
+function revBtn(id){return `<button class="iconbtn rev" data-rev="${id}" title="Mark as reviewed" style="width:29px;height:29px;border-radius:9px">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="opacity:.35"><path d="m4 12.5 5 5L20 6"/></svg></button>`;}
+
+function artistCard(a,opt={}){
+  const field = opt.field || a.field;
+  return `<article class="card artist rv" id="${a.id}">
+    <div class="top">
+      <div class="avatar">${initials(a.name)}</div>
+      <div style="min-width:0">
+        <h3>${a.name}</h3>
+        <div class="role">${field}</div>
+      </div>
+      <div class="yearchip">${a.year}</div>
+    </div>
+    <div class="body">
+      <div class="facts">${a.facts.map(f=>`<div class="fact"><span class="b"></span><span>${f}</span></div>`).join("")}</div>
+      <div class="works">${a.works.map((w,i)=>`<span class="work ${i===0?"key":""}">${w}</span>`).join("")}</div>
+      ${a.hook?`<div class="hook"><b>Memory hook ·</b> ${a.hook}</div>`:""}
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">${revBtn(a.id)}</div>
+    </div>
+  </article>`;
+}
+
+function secHead(num,title,sub,extra=""){
+  return `<div class="sec-head"><div><div class="sec-num">${num}</div><h2>${title}</h2><p>${sub}</p></div><div class="spacer"></div>${extra}</div>`;
+}
+
+const heroHTML = `
+<section id="overview" class="hero">
+  <div class="wrap">
+    <span class="hero-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.3H22l-6.2 4.5 2.4 7.3L12 16.6 5.8 21.1l2.4-7.3L2 9.3h7.6z"/></svg> Reading Visual Art · Reviewer</span>
+    <h1>Pambansang<br><em>Alagad ng Sining</em></h1>
+    <p class="sub">Everything from the two modules — the Order of National Artists of the Philippines and the Theories Based on the Functions of Art — condensed into scannable cards, memory hooks, flashcards, and a 30-item practice quiz. No scrolling through 35 slides at 11pm.</p>
+    <div class="hero-meta">
+      <span class="chip">PD No. 208 · 1973</span>
+      <span class="chip">NCCA × CCP</span>
+      <span class="chip">GAMABA</span>
+      <span class="chip">10 art theories</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>9</b><span>Painters</span></div>
+      <div class="stat"><b>3</b><span>Sculptors</span></div>
+      <div class="stat"><b>7</b><span>Architects</span></div>
+      <div class="stat"><b>10</b><span>Theories</span></div>
+      <div class="stat"><b>30</b><span>Quiz items</span></div>
+    </div>
+  </div>
+</section>`;
+
+const orderHTML = `
+<section id="order" class="sec"><div class="wrap">
+  ${secHead("01","The Order of National Artists","<i>Orden ng mga Pambansang Alagad ng Sining</i> — the highest recognition the Philippine government bestows on artists who have made significant contributions to the development of Filipino arts and culture.")}
+  <div class="grid g2">
+    <article class="card rv">
+      <div class="role" style="color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px">The basics</div>
+      <h3 style="font-size:1.3rem;margin-bottom:14px">Established by <em style="color:var(--gold-2)">PD No. 208</em></h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span>Signed by former President <b>Ferdinand Marcos Sr.</b> in <b>June 1973</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>The <b>highest recognition</b> for Filipino contributions to the arts.</span></div>
+        <div class="fact"><span class="b"></span><span>Administered by <b>NCCA</b> and <b>CCP</b>; conferred by the <b>President</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>Fields: <b>dance, music, literature, film, broadcast arts, theater, architecture</b>, and other artistic fields.</span></div>
+      </div>
+      <div class="hook"><b>Exam bait ·</b> “PD 208” and “1973” are almost always paired with “Ferdinand Marcos Sr.”</div>
+    </article>
+    <article class="card rv">
+      <div class="role" style="color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px">Tangible benefits</div>
+      <h3 style="font-size:1.3rem;margin-bottom:14px">What a National Artist receives</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span>Gold-plated medallion crafted by the <b>Bangko Sentral ng Pilipinas</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>One-time cash award of <b>₱200,000</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>Medical &amp; hospitalization benefits up to <b>₱750,000 annually</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>Monthly lifetime stipend of <b>₱50,000</b>.</span></div>
+        <div class="fact"><span class="b"></span><span>Lifetime insurance from <b>GSIS</b> or a private insurer.</span></div>
+        <div class="fact"><span class="b"></span><span>A <b>state funeral</b> upon passing.</span></div>
+      </div>
+      <div class="hook"><b>Example ·</b> Nora Aunor, 2022 — the deck's living awardee example.</div>
+    </article>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card rv">
+      <h3 style="font-size:1.15rem;margin-bottom:12px">If the award is posthumous</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span><b>₱150,000</b> cash award presented to legal heirs.</span></div>
+        <div class="fact"><span class="b"></span><span>Cultural commemorations and ceremonial events celebrating the artist's contributions.</span></div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        <p>“The true value of the National Artist recognition extends far beyond financial rewards — it represents the nation's collective appreciation for those who have shaped cultural identity.”</p>
+        <small>Beyond material benefits</small>
+      </div>
+    </article>
+    <article class="card rv">
+      <h3 style="font-size:1.15rem;margin-bottom:12px">Two great award-giving bodies</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span><b>GAMABA</b> — Gawad sa Manlilikha ng Bayan, for traditional folk artists.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Order of National Artists</b> — the highest national award, alongside GAMABA.</span></div>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:16px">Other recognitions mentioned in the module: Thirteen Artists Awards (CCP), Gawad CCP Para sa Sining, Thirteen Moderns, and the Ateneo Art Awards.</p>
+    </article>
+  </div>
+</div></section>`;
+
+const paintingHTML = `
+<section id="painting" class="sec"><div class="wrap">
+  ${secHead("02","Painting","The nine painters in the module — from the first realist to the Neo-Realists and the triumvirate of Modern Art.")}
+  <div class="grid g2">${ARTISTS.painting.map(a=>artistCard(a)).join("")}</div>
+</div></section>`;
+
+const sculptureHTML = `
+<section id="sculpture" class="sec"><div class="wrap">
+  ${secHead("03","Sculpture &amp; Visual Arts","The classical, the modern, and the Moro master of form.")}
+  <div class="grid g2">${ARTISTS.sculpture.map(a=>artistCard(a)).join("")}</div>
+</div></section>`;
+
+const archHTML = `
+<section id="architecture" class="sec"><div class="wrap">
+  ${secHead("04","Architecture","Seven architects — with the number-mnemonic the deck uses, so you can recall the batch order without memorising dates.")}
+  <div class="mnemo rv" style="margin-bottom:22px">
+    <div class="mrow"><span>Juan F. Nakpil</span><em>ONE Nakpil</em><small>1973</small></div>
+    <div class="mrow"><span>Pablo S. Antonio</span><em>Pablo An·TWO·nio</em><small>1976</small></div>
+    <div class="mrow"><span>Leandro V. Locsin</span><em>Leandro TATLOcsin</em><small>1990</small></div>
+    <div class="mrow"><span>Ildefonso P. Santos, Jr.</span><em>IV (4) Santos</em><small>2006</small></div>
+    <div class="mrow"><span>José María V. Zaragoza</span><em>—</em><small>2014</small></div>
+    <div class="mrow"><span>Francisco T. Mañosa</span><em>Fran·SIX·co</em><small>2018</small></div>
+    <div class="mrow"><span>Gabriel P. Formoso</span><em>7 &amp; 7 letters</em><small>2026</small></div>
+  </div>
+  <div class="grid g2">${ARCHITECTS.map(a=>artistCard(a,{field:"Architecture"})).join("")}</div>
+</div></section>`;
+
+const gamabaHTML = `
+<section id="gamaba" class="sec"><div class="wrap">
+  ${secHead("05","GAMABA · National Living Treasure","Gawad sa Manlilikha ng Bayan — the award that keeps traditional folk art alive by honouring the people who practise it.")}
+  <div class="grid g2">
+    <article class="card rv">
+      <h3 style="font-size:1.2rem;margin-bottom:12px">The policy of the State</h3>
+      <p style="font-size:.87rem;color:var(--cream-dim)">It is hereby declared to be the policy of the State to <b>preserve and promote its traditional folk arts</b> — visual, performing, or literary — for their cultural value, and to honour and support traditional folk artists for their contribution to the national heritage by ensuring that the artistic skills they have painstakingly cultivated and preserved are encouraged and passed on to future generations of Filipinos.</p>
+      <div class="hook" style="border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)"><b style="color:var(--gold)">Definition ·</b> A Manlilikha ng Bayan is a citizen (or group of citizens) engaged in any traditional art uniquely Filipino, whose distinctive skills have reached a high level of technical and artistic excellence and have been passed on to and widely practiced by the present generation with the same degree of competence.</div>
+    </article>
+    <article class="card rv">
+      <h3 style="font-size:1.2rem;margin-bottom:12px">Objectives of the Act</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span>To <b>acknowledge</b> the importance of traditional folk artists as a singular conduit between skills of the past and the future.</span></div>
+        <div class="fact"><span class="b"></span><span>To <b>revitalize</b> a community's artistic tradition, thereby protecting a valuable facet of Philippine culture.</span></div>
+        <div class="fact"><span class="b"></span><span>To provide <b>mechanisms</b> for identifying and assisting qualified traditional folk artists to transfer their skills to the community.</span></div>
+        <div class="fact"><span class="b"></span><span>To create <b>opportunities</b> for popularizing their works locally and internationally.</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card rv">
+      <h3 style="font-size:1.2rem;margin-bottom:14px">Criteria &amp; qualifications</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span><b>a) Technical and creative skill</b> — mastery of the tools and materials, an established reputation, works of extraordinary technical quality.</span></div>
+        <div class="fact"><span class="b"></span><span><b>b) Artistic quality</b> — outstanding aesthetically, consistently produced over a significant period.</span></div>
+        <div class="fact"><span class="b"></span><span><b>c) Community tradition</b> — has transferred, or is willing to transfer, skills in the folk art for which the community has become nationally known.</span></div>
+        <div class="fact"><span class="b"></span><span><b>d) Folk art tradition</b> — engaged in a tradition existing and documented for at least <b>fifty (50) years</b>.</span></div>
+        <div class="fact"><span class="b"></span><span><b>e) Character and integrity</b> — must command the respect and admiration of the country.</span></div>
+      </div>
+    </article>
+    <article class="card rv">
+      <h3 style="font-size:1.2rem;margin-bottom:14px">Incentives</h3>
+      <div class="facts">
+        <div class="fact"><span class="b"></span><span>Gold medallion.</span></div>
+        <div class="fact"><span class="b"></span><span><b>₱100,000</b> initial grant and <b>₱14,000</b> monthly stipend for life.</span></div>
+        <div class="fact"><span class="b"></span><span><b>₱75,000</b> for medical and hospitalization benefits.</span></div>
+        <div class="fact"><span class="b"></span><span>Funeral assistance and a tribute fit for a national living treasure.</span></div>
+      </div>
+      <div class="hook"><b>Don't mix them up ·</b> GAMABA = ₱100,000 grant / ₱14,000 monthly. National Artist = ₱200,000 / ₱50,000 monthly.</div>
+    </article>
+  </div>
+  <article class="card rv" style="margin-top:16px">
+    <h3 style="font-size:1.2rem;margin-bottom:12px">Other recognitions for Filipino visual &amp; performing artists</h3>
+    <div class="facts">
+      <div class="fact"><span class="b"></span><span><b>Thirteen Artists Awards (TAA)</b> — given by the CCP to young artists.</span></div>
+      <div class="fact"><span class="b"></span><span><b>Thirteen Moderns</b> — for those who introduced modern art in the country.</span></div>
+      <div class="fact"><span class="b"></span><span><b>Gawad CCP Para sa Sining</b> — also given by the CCP.</span></div>
+      <div class="fact"><span class="b"></span><span><b>Ateneo Art Awards (AAA)</b> — sponsored by Ateneo University, recognises artists <b>35 years old and younger</b>, given every year.</span></div>
+    </div>
+  </article>
+</div></section>`;
+
+const rosterHTML = `
+<section id="roster" class="sec"><div class="wrap">
+  ${secHead("06","Other National Artists","The categories the deck lists as “to be researched” for Activity #7 — expand a category to review the roster.")}
+  <div class="grid gwide">
+    ${ROSTER.map((r,i)=>`<article class="card roster-card rv ${i===0?"open":""}">
+      <button class="roster-head" data-acc>
+        <span class="bar"></span><h3>${r.cat}</h3>
+        <span class="count">${r.people.length}</span>
+        <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <ul class="roster-list">${r.people.map((p,j)=>`<li><i>${String(j+1).padStart(2,"0")}</i>${p}</li>`).join("")}</ul>
+    </article>`).join("")}
+  </div>
+  <div class="callout rv">
+    <p>Activity #7 — by group (5 groups), research the National Artists <em>not</em> discussed and include pictures of their works, book covers, posters, or any artwork related to their art form. Short bond paper (8.5 × 11 in), Century Gothic, size 10.</p>
+    <small>From the module</small>
+  </div>
+</div></section>`;
+
+const theoryHTML = `
+<section id="theories" class="sec"><div class="wrap">
+  ${secHead("07","Theories Based on the Functions of Art","Why does art exist? These theories answer that question in different ways — learn the three keywords under each theory and you can answer any identification item.")}
+  <div class="grid gwide">
+    ${THEORIES.map(t=>`<article class="card theory rv" id="${t.id}">
+      <div class="tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>${t.tag}</div>
+      <h3>${t.title}</h3>
+      <p class="lede">${t.lede}</p>
+      <div class="tpoints">${t.points.map(p=>`<div class="tpoint"><b>${p.t}</b><span>${p.d}</span></div>`).join("")}</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">${revBtn(t.id)}</div>
+    </article>`).join("")}
+  </div>
+  <div class="callout rv">
+    <p>Activity #6 — In 5 lines or less (excess lines = −5 points per line), write an essay on how you understood: 1) Art for art's sake, 2) Religious art, 3) Art and morality. Century Gothic, size 11, 1.5 spacing, legal size, PDF, compiled in Google Drive.</p>
+    <small>From the module</small>
+  </div>
+</div></section>`;
+
+const recallHTML = `
+<section id="recall" class="sec"><div class="wrap">
+  ${secHead("08","Quick Recall","The one-liners. If you only have ten minutes before the quiz, read this.")}
+  <div class="grid g3">
+    <article class="card rv"><h3 style="font-size:1.02rem;margin-bottom:10px">Painters — one-liners</h3>
+      <div class="facts" style="font-size:.82rem">
+        <div class="fact"><span class="b"></span><span><b>Amorsolo</b> — first awardee, realist, sunlight.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Manansala</b> — cubism, fish &amp; fruit, provincial.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Joya</b> — UP magna cum laude, abstract expressionism.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Edades</b> — Father of Modern PH Painting.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Botong</b> — murals, Limasawa.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Luz</b> — neo-realist, terrazzo floor, Candle Vendors.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Ocampo</b> — radical modernist, Dancing Mutants.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Legaspi</b> — “gadgets,” art director.</span></div>
+        <div class="fact"><span class="b"></span><span><b>BenCab</b> — Sabel, mother-and-child.</span></div>
+      </div>
+    </article>
+    <article class="card rv"><h3 style="font-size:1.02rem;margin-bottom:10px">Sculptors &amp; architects</h3>
+      <div class="facts" style="font-size:.82rem">
+        <div class="fact"><span class="b"></span><span><b>Tolentino</b> — classical, academic, Oblation.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Abueva</b> — first modern sculptor, TOYM 1959.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Imao</b> — first Moro, Sarimanok.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Nakpil</b> — Quiapo dome, PH architecture belief.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Antonio</b> — simplicity, natural light.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Locsin</b> — floating volume, CCP.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Santos</b> — landscape architecture, Paco Park.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Zaragoza</b> — ecclesiastical, 82nd architect.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Mañosa</b> — Sulo Hotel, designed Filipino.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Formoso</b> — rubble walls, Makati CBD, Reg. No. 99.</span></div>
+      </div>
+    </article>
+    <article class="card rv"><h3 style="font-size:1.02rem;margin-bottom:10px">Theories — one-liners</h3>
+      <div class="facts" style="font-size:.82rem">
+        <div class="fact"><span class="b"></span><span><b>Art for art's sake</b> — intrinsic value.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Religion</b> — iconography, spiritual.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Morality</b> — social commentary, empathy.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Comparisons</b> — poetry, fine arts, music.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Symbolic communication</b> — nonverbal.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Semiotics</b> — signs.</span></div>
+        <div class="fact"><span class="b"></span><span><b>Institutional</b> — museums &amp; critics validate.</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card rv">
+      <h3 style="font-size:1.05rem;margin-bottom:8px">Study tools</h3>
+      <p style="font-size:.85rem;color:var(--cream-dim);margin-bottom:14px">Flip through the deck, then take the 30-item quiz. Wrong answers show an explanation so you can trace it back to the card.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pill" data-open="flash">Open flashcards</button>
+        <button class="pill gold" data-open="quiz">Start quiz</button>
+      </div>
+    </article>
+    <article class="card rv">
+      <h3 style="font-size:1.05rem;margin-bottom:8px">Track your progress</h3>
+      <p style="font-size:.85rem;color:var(--cream-dim);margin-bottom:14px">Tap the ✓ on any card you've reviewed. Your progress is saved on this device — the ring in the sidebar fills up as you go.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill" id="resetProg">Reset progress</button></div>
+    </article>
+  </div>
+</div></section>`;
+
+$("#main").innerHTML = heroHTML + orderHTML + paintingHTML + sculptureHTML + archHTML + gamabaHTML + rosterHTML + theoryHTML + recallHTML;
+
+/* =========================================================
+   INTERACTIONS
+   ========================================================= */
+const LS_REV = "na-reviewer-v1", LS_THEME = "na-theme";
+const LS = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+const store = {
+  get rev(){ try{return new Set(JSON.parse(LS.get(LS_REV)||"[]"))}catch(e){return new Set()} },
+  set rev(v){ LS.set(LS_REV, JSON.stringify([...v])) }
+};
+
+/* --- toast --- */
+let toastT;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1900);
+}
+
+/* --- reveal on scroll --- */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{rootMargin:"0px 0px -8% 0px",threshold:.06});
+function armReveals(){ $$(".rv:not(.in)").forEach(el=>io.observe(el)); }
+armReveals();
+
+/* --- theme --- */
+const savedTheme = LS.get(LS_THEME);
+if(savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#themeBtn").addEventListener("click",()=>{
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  LS.set(LS_THEME, next);
+  toast(next === "dark" ? "Dark mode" : "Light mode");
+});
+
+/* --- text size --- */
+const SIZES = [17, 18.5, 20];
+let sizeIdx = parseInt(LS.get("na-size") || "0", 10) || 0;
+function applySize(){
+  document.documentElement.style.setProperty("--base", SIZES[sizeIdx] + "px");
+  const btn = $("#fontBtn"); if(btn) btn.title = "Text size: " + Math.round(SIZES[sizeIdx]/17*100) + "%";
+}
+applySize();
+$("#fontBtn").addEventListener("click",()=>{
+  sizeIdx = (sizeIdx+1) % SIZES.length;
+  LS.set("na-size", String(sizeIdx));
+  applySize();
+  toast("Text size " + Math.round(SIZES[sizeIdx]/17*100) + "%");
+});
+
+/* --- progress --- */
+function allRevIds(){ return [...$$("[data-rev]")].map(b=>b.dataset.rev); }
+function paintProgress(){
+  const set = store.rev, ids = allRevIds();
+  const done = ids.filter(id=>set.has(id)).length;
+  const pct = ids.length ? Math.round(done/ids.length*100) : 0;
+  const C = 2*Math.PI*25;
+  $("#ringFg").setAttribute("stroke-dasharray", C.toFixed(1));
+  $("#ringFg").setAttribute("stroke-dashoffset", (C*(1-pct/100)).toFixed(1));
+  $("#progTxt").textContent = pct + "%";
+  $("#progSub").textContent = done + " of " + ids.length + " reviewed";
+  $$("[data-rev]").forEach(b=>{
+    const on = set.has(b.dataset.rev);
+    b.querySelector("svg").style.opacity = on ? "1" : ".35";
+    b.style.background = on ? "color-mix(in srgb, var(--sea) 22%, transparent)" : "";
+    b.style.borderColor = on ? "color-mix(in srgb, var(--sea) 55%, transparent)" : "";
+    b.style.color = on ? "var(--sea)" : "";
+  });
+}
+document.addEventListener("click",e=>{
+  const b = e.target.closest("[data-rev]"); if(!b) return;
+  const set = store.rev, id = b.dataset.rev;
+  if(set.has(id)){ set.delete(id); toast("Unmarked"); } else { set.add(id); toast("Marked as reviewed ✓"); }
+  store.rev = set; paintProgress();
+});
+paintProgress();
+const resetBtn = $("#resetProg");
+if(resetBtn) resetBtn.addEventListener("click",()=>{ store.rev = new Set(); paintProgress(); toast("Progress reset"); });
+
+/* --- accordions --- */
+document.addEventListener("click",e=>{
+  const h = e.target.closest("[data-acc]"); if(!h) return;
+  h.closest(".roster-card").classList.toggle("open");
+});
+
+/* --- nav / scroll spy --- */
+const navLinks = $$("#nav a[data-sec]");
+function onScroll(){
+  let cur = SECTIONS[0].id;
+  for(const s of SECTIONS){
+    const el = document.getElementById(s.id);
+    if(el && el.getBoundingClientRect().top <= 140) cur = s.id;
+  }
+  navLinks.forEach(a=>a.classList.toggle("active", a.dataset.sec === cur));
+}
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+/* --- mobile sidebar --- */
+const side = $("#side");
+$("#burger").addEventListener("click",()=>{ const o=side.classList.toggle("open"); $("#scrim").classList.toggle("show",o); });
+document.addEventListener("click",e=>{
+  if(window.innerWidth<=980 && side.classList.contains("open") && !side.contains(e.target) && !e.target.closest("#burger")){ side.classList.remove("open"); $("#scrim").classList.remove("show"); }
+});
+
+/* --- panels --- */
+function openPanel(id){
+  $$(".panel").forEach(p=>p.classList.remove("show"));
+  const p = document.getElementById(id); p.classList.add("show");
+  document.body.style.overflow = "hidden";
+  side.classList.remove("open"); $("#scrim").classList.remove("show");
+  if(id==="quizPanel" && (!quizState.started || quizState.i >= quizState.qs.length)) startQuiz();
+  if(id==="searchPanel") setTimeout(()=>$("#searchInput2").focus(),120);
+}
+function closePanels(){
+  $$(".panel").forEach(p=>p.classList.remove("show"));
+  document.body.style.overflow="";
+}
+document.addEventListener("click",e=>{
+  const o = e.target.closest("[data-open]");
+  if(o){ e.preventDefault(); openPanel(o.dataset.open==="flash"?"flashPanel":o.dataset.open==="quiz"?"quizPanel":"searchPanel"); return; }
+  if(e.target.closest("[data-close]")){ closePanels(); return; }
+  const sc = e.target.closest("[data-scroll]");
+  if(sc){ e.preventDefault(); closePanels(); document.querySelector(sc.dataset.scroll)?.scrollIntoView({behavior:"smooth"}); }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closePanels(); side.classList.remove("open"); $("#scrim").classList.remove("show"); }
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); openPanel("searchPanel"); }
+  if($("#flashPanel").classList.contains("show")){
+    if(e.key==="ArrowRight") nextCard();
+    if(e.key==="ArrowLeft") prevCard();
+    if(e.key===" "){ e.preventDefault(); flipCard(); }
+  }
+});
+
+/* =========================================================
+   FLASHCARDS
+   ========================================================= */
+let deck = [...CARDS], ci = 0;
+const fcEl = $("#fc");
+function renderCard(){
+  const c = deck[ci];
+  $("#fcCat").textContent = c.cat;
+  $("#fcQ").innerHTML = c.q;
+  $("#fcA").innerHTML = c.a;
+  $("#fcCount").textContent = (ci+1)+" / "+deck.length;
+  $(".fc").classList.remove("flipped");
+}
+function flipCard(){ $(".fc").classList.toggle("flipped"); }
+function nextCard(){ ci = (ci+1) % deck.length; renderCard(); }
+function prevCard(){ ci = (ci-1+deck.length) % deck.length; renderCard(); }
+$("#fcNext").addEventListener("click",e=>{e.stopPropagation();nextCard()});
+$("#fcPrev").addEventListener("click",e=>{e.stopPropagation();prevCard()});
+$("#fcShuffle").addEventListener("click",()=>{
+  deck = [...CARDS].sort(()=>Math.random()-.5); ci=0; renderCard(); toast("Deck shuffled");
+});
+$("#flashSub").textContent = CARDS.length + " cards · " + (window.matchMedia("(hover:none)").matches ? "tap to flip · swipe to move" : "tap to flip · ← → to move");
+renderCard();
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+const quizState = {started:false, qs:[], i:0, score:0, answered:false};
+function startQuiz(){
+  quizState.started = true; quizState.i = 0; quizState.score = 0; quizState.answered = false;
+  quizState.qs = [...QUIZ].sort(()=>Math.random()-.5).map(q=>({
+    q:q.q, e:q.e,
+    opts: q.o.map((t,i)=>({t, ok:i===q.a})).sort(()=>Math.random()-.5)
+  }));
+  $("#quizSub").textContent = quizState.qs.length + " questions";
+  renderQ();
+}
+function renderQ(){
+  const st = quizState, q = st.qs[st.i];
+  if(!q) return renderScore();
+  st.answered = false;
+  $("#quizBody").innerHTML = `
+    <div class="qbar"><i style="width:${(st.i/st.qs.length*100)}%"></i></div>
+    <div class="qcard">
+      <div class="qnum">QUESTION ${String(st.i+1).padStart(2,"0")} / ${st.qs.length} · SCORE ${st.score}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-ok="${o.ok?1:0}"><span class="k">${"ABCD"[i]}</span><span>${o.t}</span></button>`).join("")}</div>
+      <div class="expl" id="expl"><b>Why:</b> ${q.e}</div>
+      <div class="qfoot"><button class="pill gold" id="qNext" style="display:none">${st.i+1===st.qs.length?"See result":"Next question"} →</button></div>
+    </div>`;
+  $$("#quizBody .opt").forEach(btn=>btn.addEventListener("click",()=>{
+    if(st.answered) return;
+    st.answered = true;
+    const ok = btn.dataset.ok === "1";
+    if(ok) st.score++;
+    $$("#quizBody .opt").forEach(b=>{
+      b.disabled = true;
+      if(b.dataset.ok==="1") b.classList.add("correct");
+      else if(b===btn) b.classList.add("wrong");
+    });
+    $("#expl").classList.add("show");
+    const nx = $("#qNext"); nx.style.display = "inline-flex";
+    nx.onclick = ()=>{ st.i++; renderQ(); };
+  }));
+  if(st.i>0) $("#quizBody").scrollTop = 0;
+}
+function renderScore(){
+  const st = quizState, pct = Math.round(st.score/st.qs.length*100);
+  const msg = pct>=90?"Excellent — ready ka na." : pct>=75?"Solid. Review the misses and you're set." : pct>=50?"Getting there — flashcard the ones you missed." : "Worth another pass through the cards.";
+  $("#quizBody").innerHTML = `
+    <div class="score-hero">
+      <div class="big">${st.score}/${st.qs.length}</div>
+      <p>${pct}% · ${msg}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+        <button class="pill gold" id="againQ">Try again</button>
+        <button class="pill" id="toCards">Review flashcards</button>
+        <button class="pill" id="closeQ">Back to reviewer</button>
+      </div>
+    </div>`;
+  $("#againQ").onclick = startQuiz;
+  $("#toCards").onclick = ()=>{ closePanels(); openPanel("flashPanel"); };
+  $("#closeQ").onclick = closePanels;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+const INDEX = [];
+function addIdx(cat,title,snippet,target,kind){ INDEX.push({cat,title,snippet,target,kind}); }
+ARTISTS.painting.forEach(a=>addIdx("Painting",a.name,(a.facts.join(" ").replace(/<[^>]+>/g,"")+" "+a.works.join(", ")),a.id));
+ARTISTS.sculpture.forEach(a=>addIdx("Sculpture",a.name,(a.facts.join(" ").replace(/<[^>]+>/g,"")+" "+a.works.join(", ")),a.id));
+ARCHITECTS.forEach(a=>addIdx("Architecture",a.name,(a.facts.join(" ").replace(/<[^>]+>/g,"")+" "+a.works.join(", ")),a.id));
+THEORIES.forEach(t=>addIdx("Theories",t.title,(t.lede.replace(/<[^>]+>/g,"")+" "+t.points.map(p=>p.t+": "+p.d).join(" ")),t.id));
+ROSTER.forEach(r=>r.people.forEach(p=>addIdx(r.cat,p,"National Artist — "+r.cat,"roster")));
+addIdx("The Order","PD No. 208 (1973)","Established the Order of National Artists; signed by Ferdinand Marcos Sr. in June 1973.","order");
+addIdx("The Order","Benefits: ₱200,000 + ₱50,000/month","Living awardee benefits: medallion, medical up to ₱750,000/yr, lifetime stipend, state funeral.","order");
+addIdx("The Order","Posthumous award: ₱150,000","Cash award presented to legal heirs, plus cultural commemorations.","order");
+addIdx("GAMABA","Gawad sa Manlilikha ng Bayan","National Living Treasure Award — criteria, objectives, and incentives.","gamaba");
+addIdx("GAMABA","₱14,000 monthly stipend","₱100,000 initial grant, ₱14,000 monthly for life, ₱75,000 medical.","gamaba");
+
+function renderSearch(q){
+  const term = q.trim().toLowerCase();
+  const box = $("#searchRes");
+  if(!term){ box.innerHTML = `<div class="empty">Start typing — try “Locsin”, “Sarimanok”, “Sabel”, “₱750,000”, or “Institutional”.</div>`; return; }
+  const hits = INDEX.filter(it=>(it.title+" "+it.snippet+" "+it.cat).toLowerCase().includes(term)).slice(0,24);
+  box.innerHTML = hits.length ? hits.map((h,i)=>`<button class="ritem" data-go="${h.target}">
+      <span class="cat">${h.cat}</span>
+      <span class="t">${h.title}<small>${h.snippet.slice(0,140)}</small></span>
+    </button>`).join("") : `<div class="empty">No match for “${q}”. Try a surname, an artwork, or an award amount.</div>`;
+}
+function goTo(target){
+  closePanels();
+  const el = document.getElementById(target);
+  if(!el){ document.getElementById("roster")?.scrollIntoView({behavior:"smooth"}); return; }
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.animate([{boxShadow:"0 0 0 0 rgba(233,185,79,.0)"},{boxShadow:"0 0 0 4px rgba(233,185,79,.55)"},{boxShadow:"0 0 0 0 rgba(233,185,79,0)"}],{duration:1700,easing:"ease-out"});
+}
+document.addEventListener("click",e=>{
+  const g = e.target.closest("[data-go]"); if(g) goTo(g.dataset.go);
+});
+$("#searchInput").addEventListener("input",e=>{
+  const v = e.target.value;
+  openPanel("searchPanel"); $("#searchInput2").value = v; renderSearch(v);
+});
+$("#searchInput").addEventListener("focus",e=>{ e.target.blur(); openPanel("searchPanel"); });
+$("#searchInput2").addEventListener("input",e=>renderSearch(e.target.value));
+renderSearch("");
+
+/* --- smooth anchor for nav --- */
+$$('#nav a[href^="#"], footer a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",e=>{
+    if(a.dataset.open) return;
+    e.preventDefault();
+    document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"});
+    side.classList.remove("open"); $("#scrim").classList.remove("show");
+  });
+});
+document.addEventListener("keydown",e=>{
+  if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if(e.key.toLowerCase()==="f") openPanel("flashPanel");
+  if(e.key.toLowerCase()==="q") openPanel("quizPanel");
+});
+
+/* =========================================================
+   UI v3 — world, chips, swipe, scroll fx
+   ========================================================= */
+/* mobile quick-jump chips */
+const chipbar = document.createElement("div");
+chipbar.className = "chipbar";
+chipbar.innerHTML = '<div class="track">' + SECTIONS.map(sec=>`<a href="#${sec.id}" data-chip="${sec.id}">${sec.nav}</a>`).join("") + '</div>';
+const topbarEl = document.querySelector(".topbar");
+topbarEl.parentNode.insertBefore(chipbar, topbarEl.nextSibling);
+chipbar.addEventListener("click", e=>{
+  const a = e.target.closest("[data-chip]"); if(!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.chip)?.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* scroll fx: progress bar, parallax, back-to-top, chip spy */
+const progEl = $("#scrollProg"), toTop = $("#toTop");
+let ticking = false;
+function onScrollFx(){
+  const y = window.scrollY || 0;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  if(progEl) progEl.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + "%";
+  document.documentElement.style.setProperty("--sy", y.toFixed(0) + "px");
+  if(toTop) toTop.classList.toggle("show", y > 700);
+  ticking = false;
+}
+window.addEventListener("scroll", ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(onScrollFx); } }, {passive:true});
+onScrollFx();
+if(toTop) toTop.addEventListener("click", ()=>window.scrollTo({top:0, behavior:"smooth"}));
+
+/* chip + nav active sync */
+function syncChips(){
+  let cur = SECTIONS[0].id;
+  for(const sec of SECTIONS){
+    const el = document.getElementById(sec.id);
+    if(el && el.getBoundingClientRect().top <= 170) cur = sec.id;
+  }
+  document.querySelectorAll("[data-chip]").forEach(a=>{
+    const on = a.dataset.chip === cur;
+    a.classList.toggle("on", on);
+  });
+}
+window.addEventListener("scroll", syncChips, {passive:true});
+window.addEventListener("resize", syncChips);
+setTimeout(syncChips, 300);
+
+/* cursor spotlight (desktop / fine pointers only) */
+const world = $("#world");
+if(world && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  let mx = 0, my = 0, raf = null;
+  window.addEventListener("pointermove", e=>{
+    mx = e.clientX; my = e.clientY;
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{
+      world.style.setProperty("--mx", mx + "px");
+      world.style.setProperty("--my", my + "px");
+      raf = null;
+    });
+  }, {passive:true});
+}
+
+/* swipe gestures on flashcards */
+(function(){
+  const el = $("#fc");
+  let sx = 0, sy = 0, swiped = false;
+  el.addEventListener("pointerdown", e=>{ sx = e.clientX; sy = e.clientY; swiped = false; });
+  el.addEventListener("pointerup", e=>{
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      swiped = true;
+      if(dx < 0) nextCard(); else prevCard();
+      setTimeout(()=>{ swiped = false; }, 350);
+    }
+  });
+  el.addEventListener("click", ()=>{ if(!swiped) flipCard(); });
+})();
+
+/* tab bar active highlight */
+function setTab(target){
+  document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("is-active", b === target));
+}
+const tabBtns = [...document.querySelectorAll(".tabbar button")];
+tabBtns.forEach(btn=>btn.addEventListener("click", ()=>setTab(btn)));
+if(tabBtns[0]) setTab(tabBtns[0]);
+const _closePanels = closePanels;
+closePanels = function(){ _closePanels(); if(tabBtns[0]) setTab(tabBtns[0]); };
+window.addEventListener("scroll", ()=>{
+  if(window.innerWidth > 980) return;
+  if(document.querySelector(".panel.show")) return;
+  if(window.scrollY < 240 && tabBtns[0]) setTab(tabBtns[0]);
+},{passive:true});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a633b34908517a89',t:'MTc5NjE0NDk3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a633b34908517a89',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
